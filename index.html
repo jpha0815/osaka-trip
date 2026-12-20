@@ -237,7 +237,7 @@ const P = {
 };
 
 /* 숙소 */
-P.hotel = { cat:"stay", badge:"숙소", name:"웰리나 호텔 프리미어 오사카 난바", jp:"Welina Hotel Premier Osaka Namba", img:null, emoji:"🏨", when:"4박",
+P.hotel = { cat:"tour", badge:"숙소", name:"웰리나 호텔 프리미어 오사카 난바", jp:"Welina Hotel Premier Osaka Namba", img:null, emoji:"🏨", when:"4박",
   meta:[["pin","주오구 난바센니치마에 2-10"],["train","난카이 난바역 도보 3~4분"],["clock","체크인 15:00 · 체크아웃 10:00 (예약 내역 확인)"]], q:"Welina Hotel Premier Osaka Namba",
   tags:[["","도톤보리 도보권"],["","구로몬 시장 도보권"]], desc:"공항철도 난카이선 종점인 난바역 근처라 공항 오가기가 편해요. 체크인 전에 도착하면 프런트에 짐부터 맡기세요." };
 
@@ -374,7 +374,7 @@ function renderPlan() {
     }).join(""); })()}</ol>
     <div class="actions" style="margin:4px 0 0"><a class="btn sec" href="${mapUrl(P.hotel.q)}" target="_blank" rel="noopener">${I.map} 숙소 지도</a></div>`;
   document.querySelectorAll(".daychip").forEach(b => b.onclick = () => { curDay = +b.dataset.i; renderPlan(); });
-  document.querySelectorAll("[data-go]").forEach(s => s.onclick = () => s.dataset.go === "hotel" ? (show("tour"), goCard("hotel")) : goCard(s.dataset.go));
+  document.querySelectorAll("[data-go]").forEach(s => s.onclick = () => goCard(s.dataset.go));
 }
 function goCard(id) {
   show(P[id].cat);
@@ -431,7 +431,7 @@ document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보
 checklist(SNACK, "osaka-2026-snack", "p-snack", "간식", "먹어 본 건 체크해 두세요. 이 기기에 저장돼요.", false);
 checklist(PREP, "osaka-2026-checklist-v2", "p-prep", "준비물", "체크한 항목은 이 기기에 저장돼요.", true);
 
-document.getElementById("st-places").textContent = Object.values(P).filter(p => p.cat !== "food").length;
+document.getElementById("st-places").textContent = Object.values(P).filter(p => p.cat !== "food" && p.badge !== "숙소").length;
 document.getElementById("st-food").textContent = Object.values(P).filter(p => p.cat === "food").length;
 
 const start = new Date("2026-12-25T00:00:00+09:00"), end = new Date("2026-12-30T00:00:00+09:00"), now = new Date();
