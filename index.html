@@ -131,6 +131,46 @@
   .tabbar button { border: 0; background: none; color: var(--faint); font: inherit; font-size: 10.5px; font-weight: 700; padding: 9px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
   .tabbar button[aria-selected=true] { color: var(--brand); }
   .tabbar svg { width: 23px; height: 23px; }
+
+  /* ===== 데스크톱 ===== */
+  .grid { display: block; }
+  @media (min-width: 900px) {
+    body { padding-top: 64px; }
+    .app { max-width: 1200px; padding: 0 32px 48px; }
+    .tabbar { top: 0; bottom: auto; border-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 0; }
+    .tabbar .in { max-width: 1200px; padding: 0 32px; display: flex; gap: 4px; align-items: center; height: 64px; }
+    .tabbar .in::before { content: "오사카 여행"; font-weight: 800; font-size: 18px; color: var(--ink); margin-right: auto; letter-spacing: -0.02em; }
+    .tabbar button { flex-direction: row; gap: 7px; font-size: 14px; padding: 9px 14px; border-radius: 10px; }
+    .tabbar button[aria-selected=true] { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+    .tabbar svg { width: 18px; height: 18px; }
+    .hero { height: 440px; border-radius: 24px; margin-top: 24px; }
+    .hero .in { left: 40px; bottom: 56px; }
+    .hero h1 { font-size: 52px; }
+    .hero p { font-size: 18px; }
+    .stats { margin: -32px 40px 0; max-width: 560px; }
+    .page { padding: 12px 0 0; }
+    .ph h2 { font-size: 28px; }
+    .lead { font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; align-items: start; }
+    .grid .card { margin: 0; scroll-margin-top: 84px; }
+    .card:hover { transform: translateY(-2px); transition: transform .15s; }
+    .planwrap { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; }
+    .planwrap .dayrow { flex-direction: column; position: sticky; top: 84px; overflow: visible; }
+    .planwrap .daychip { padding: 14px 16px; }
+    .planwrap .daybody { max-width: 760px; }
+    .planwrap .daybody > .ph { margin-top: 2px !important; }
+    .stop img, .stop .ph-ic { width: 88px; height: 88px; }
+    .stop b { font-size: 17px; }
+    .move { font-size: 14px; }
+    .groups { columns: 2 380px; column-gap: 20px; }
+    .groups .group { break-inside: avoid; display: inline-block; width: 100%; }
+    .ring { max-width: 520px; }
+    .reset { margin-top: 12px; }
+    .credits { padding-top: 40px; }
+  }
+  @media (min-width: 1300px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -357,7 +397,7 @@ function card(id) {
 }
 function cards(cat, title, lead) {
   const ids = Object.keys(P).filter(k => P[k].cat === cat);
-  return `<div class="ph"><h2>${title}</h2><span>${ids.length}곳</span></div><p class="lead">${lead}</p>` + ids.map(card).join("");
+  return `<div class="ph"><h2>${title}</h2><span>${ids.length}곳</span></div><p class="lead">${lead}</p>` + `<div class="grid">${ids.map(card).join("")}</div>`;
 }
 
 /* 일정 페이지 */
@@ -366,7 +406,7 @@ function renderPlan() {
   const day = DAYS[curDay];
   document.getElementById("p-plan").innerHTML = `
     <div class="ph"><h2>여행 일정</h2><span>4박 5일</span></div>
-    <div class="dayrow" role="tablist">${DAYS.map((d,i) => `<button class="daychip" role="tab" aria-selected="${i===curDay}" data-i="${i}"><small>DAY ${i+1} · ${d.w}</small><b>12/${d.d}</b></button>`).join("")}</div>
+    <div class="planwrap"><div class="dayrow" role="tablist">${DAYS.map((d,i) => `<button class="daychip" role="tab" aria-selected="${i===curDay}" data-i="${i}"><small>DAY ${i+1} · ${d.w}</small><b>12/${d.d}</b></button>`).join("")}</div><div class="daybody">
     <div class="ph" style="margin-top:10px"><h2 style="font-size:18px">${day.title}</h2></div>
     ${day.note ? `<div class="daynote">${day.note}</div>` : ""}
     <ol class="tl">${(() => { let n = 0; return day.plan.map(it => {
@@ -375,7 +415,7 @@ function renderPlan() {
       const p = P[it.s]; n++;
       return `<li><span class="dot">${n}</span><div class="stop" data-go="${it.s}">${p.img ? imgTag(p.img, p.name) : `<div class="ph-ic">${p.emoji}</div>`}<div><small class="tm">${it.t||""}</small><b>${p.name}</b><span>${it.s2 || p.badge + " · " + p.meta[0][1].split(" · ")[0]}</span></div></div></li>`;
     }).join(""); })()}</ol>
-    <div class="actions" style="margin:4px 0 0"><a class="btn sec" href="${mapUrl(P.hotel.q)}" target="_blank" rel="noopener">${I.map} 숙소 지도</a></div>`;
+    <div class="actions" style="margin:4px 0 0"><a class="btn sec" href="${mapUrl(P.hotel.q)}" target="_blank" rel="noopener">${I.map} 숙소 지도</a></div></div></div>`;
   document.querySelectorAll(".daychip").forEach(b => b.onclick = () => { curDay = +b.dataset.i; renderPlan(); });
   document.querySelectorAll("[data-go]").forEach(s => s.onclick = () => goCard(s.dataset.go));
 }
@@ -398,7 +438,7 @@ function checklist(groups, key, pageId, title, lead, withRing) {
   }).join("");
   document.getElementById(pageId).innerHTML = `<div class="ph"><h2>${title}</h2><span>${n}개</span></div><p class="lead">${lead}</p>` +
     (withRing ? `<div class="ring"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="ringc" cx="28" cy="28" r="24" fill="none" stroke="var(--brand)" stroke-width="6" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 28 28)" style="transition:stroke-dashoffset .4s"/></svg><div><b id="ringt">0 / ${n} 완료</b><span>출발 전까지 다 체크해 보세요</span></div></div>` : "") +
-    html + `<button class="reset" data-reset="${key}">체크 모두 지우기</button>`;
+    `<div class="groups">${html}</div>` + `<button class="reset" data-reset="${key}">체크 모두 지우기</button>`;
   const page = document.getElementById(pageId);
   const update = () => {
     const boxes = [...page.querySelectorAll("input[type=checkbox]")];
