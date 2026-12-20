@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오사카 여행 준비 · 12/25–29</title>
+<title>오사카 여행 · 12/25–29</title>
 <style>
   :root {
     --bg: #faf7f2; --card: #ffffff; --ink: #1f1d1a; --muted: #77716a;
-    --line: #e8e2d8; --accent: #c8102e; --done: #a59f96;
+    --line: #e8e2d8; --accent: #c8102e; --done: #a59f96; --warn-bg: #fdf0f1; --ok: #2f7d4f;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #17161a; --card: #222127; --ink: #f1eee9; --muted: #9b958d; --line: #33313a; --accent: #ff5a6e; --done: #6d6870; }
+    :root { --bg: #17161a; --card: #222127; --ink: #f1eee9; --muted: #9b958d; --line: #33313a; --accent: #ff5a6e; --done: #6d6870; --warn-bg: #3a2228; --ok: #6cc28f; }
   }
   * { box-sizing: border-box; }
   body {
@@ -18,24 +18,46 @@
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
     line-height: 1.55; -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 640px; margin: 0 auto; padding: 32px 18px 64px; }
-  header { margin-bottom: 24px; }
-  .sun { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); margin-bottom: 16px; }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 18px 64px; }
+  header { margin-bottom: 18px; }
+  .sun { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); margin-bottom: 14px; }
   h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
   .sub { color: var(--muted); margin: 0; font-size: 15px; }
-  .progress { margin-top: 18px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .sub b { color: var(--ink); }
+
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); margin: 0 -18px 18px; padding: 10px 18px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; }
+  nav button { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  nav button[aria-selected=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chapter { display: none; }
+  .chapter.active { display: block; }
+  .chapter > h2 { font-size: 22px; margin: 4px 0 4px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+
+  section, .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  h3 { font-size: 17px; margin: 0 0 2px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  h3 small { font-weight: 500; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .meta { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+  p { margin: 6px 0; font-size: 15px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin: 0 4px 4px 0; background: var(--line); color: var(--ink); }
+  .tag.ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+  .tag.no { background: var(--warn-bg); color: var(--accent); }
+  .alert { background: var(--warn-bg); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; font-size: 14px; margin: 8px 0; }
+
+  .days { list-style: none; padding: 0; margin: 0; }
+  .days li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .days li:first-child { border-top: none; padding-top: 4px; }
+  .days .d { font-weight: 700; font-size: 15px; }
+  .days .d span { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+  .days .what { font-size: 15px; }
+  .days .what em { display: block; font-style: normal; color: var(--muted); font-size: 13px; }
+
+  .progress { margin-top: 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
   .bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
-  .countdown { margin-top: 10px; font-size: 14px; color: var(--muted); }
-  .countdown b { color: var(--ink); }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 8px; margin-bottom: 16px; }
-  h2 { font-size: 17px; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
-  h2 small { font-weight: 500; color: var(--muted); font-size: 13px; }
-  .alert { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--ink); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; font-size: 14px; margin: 10px 0 6px; }
-  ul { list-style: none; padding: 0; margin: 8px 0 0; }
-  li { border-top: 1px solid var(--line); }
-  li:first-child { border-top: none; }
-  label { display: flex; gap: 12px; padding: 12px 0; cursor: pointer; font-size: 15px; }
+  ul.check { list-style: none; padding: 0; margin: 6px 0 0; }
+  ul.check li { border-top: 1px solid var(--line); }
+  ul.check li:first-child { border-top: none; }
+  label { display: flex; gap: 12px; padding: 11px 0; cursor: pointer; font-size: 15px; }
   input[type=checkbox] {
     appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0;
     border: 2px solid var(--line); border-radius: 6px; display: grid; place-content: center; cursor: pointer; background: var(--card);
@@ -43,101 +65,290 @@
   input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
   input[type=checkbox]:checked::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
   input:checked + span { color: var(--done); text-decoration: line-through; }
-  .note { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; text-decoration: none; }
-  footer { text-align: center; margin-top: 24px; }
-  button { background: none; border: 1px solid var(--line); color: var(--muted); padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; }
+  .note { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; font-style: normal; }
+  footer { text-align: center; margin-top: 20px; }
+  .reset { background: none; border: 1px solid var(--line); color: var(--muted); padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; }
+  .src { color: var(--muted); font-size: 12px; margin-top: 28px; }
+  .src a { color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
   <header>
     <div class="sun" aria-hidden="true"></div>
-    <h1>오사카 여행 준비</h1>
-    <p class="sub">2026년 12월 25일(목) – 29일(월) · 4박 5일</p>
-    <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count">0 / 0</span></div>
-    <p class="countdown" id="countdown"></p>
+    <h1>오사카 여행</h1>
+    <p class="sub">2026년 12월 25일(금) – 29일(화) · 4박 5일 · <b id="countdown"></b></p>
   </header>
 
-  <section>
-    <h2>eSIM <small data-group></small></h2>
-    <ul>
-      <li><label><input type="checkbox"><span>휴대폰 eSIM 지원·통신사 잠금 해제 확인<em class="note">자급제이거나 잠금이 풀려 있어야 해요</em></span></label></li>
-      <li><label><input type="checkbox"><span>5일 이상 쓸 수 있는 일본 eSIM 구매<em class="note">데이터 용량, 테더링 지원 여부 확인</em></span></label></li>
-      <li><label><input type="checkbox"><span>출국 전 와이파이에서 설치<em class="note">사용 기간이 언제부터 시작되는지는 상품마다 달라요</em></span></label></li>
-      <li><label><input type="checkbox"><span>QR 코드 캡처해서 따로 저장</span></label></li>
-      <li><label><input type="checkbox"><span>한국 유심은 그대로 두고 데이터 로밍만 끄기<em class="note">인증 문자를 받아야 해요</em></span></label></li>
-      <li><label><input type="checkbox"><span>도착 후 eSIM을 데이터 회선으로 지정, 데이터 로밍 켜기</span></label></li>
-    </ul>
-  </section>
+  <nav role="tablist">
+    <button role="tab" data-ch="tour" aria-selected="true">관광</button>
+    <button role="tab" data-ch="arch" aria-selected="false">건축</button>
+    <button role="tab" data-ch="food" aria-selected="false">음식</button>
+    <button role="tab" data-ch="snack" aria-selected="false">간식</button>
+    <button role="tab" data-ch="prep" aria-selected="false">준비물</button>
+  </nav>
 
-  <section>
-    <h2>여행자보험 <small data-group></small></h2>
-    <div class="alert">출국 전에 가입하세요. 출국한 뒤에는 보통 가입할 수 없어요.</div>
-    <ul>
-      <li><label><input type="checkbox"><span>보험 가입<em class="note">12/25 출발 시각 – 12/29 귀국 시각을 모두 포함</em></span></label></li>
-      <li><label><input type="checkbox"><span>보장 항목 확인<em class="note">해외 의료비, 휴대품 도난·파손, 항공기·수하물 지연</em></span></label></li>
-      <li><label><input type="checkbox"><span>기존 실손보험·카드사 무료 보험과 겹치는지 확인</span></label></li>
-      <li><label><input type="checkbox"><span>보험증권·해외 긴급지원 번호를 휴대폰에 저장</span></label></li>
-    </ul>
-  </section>
+  <!-- 관광 -->
+  <div class="chapter active" id="tour">
+    <h2>관광</h2>
+    <p class="lead">오사카성·미술관은 12/28부터 연말 휴관이에요. 문 여는 곳은 25~27일에 몰고, 28일은 쇼핑에 썼어요.</p>
 
-  <section>
-    <h2>엔화 수령 <small data-group></small></h2>
-    <div class="alert">12/25는 공휴일이라 일반 은행 지점이 쉬어요. 24일까지 받거나 공항에서 받으세요.</div>
-    <ul>
-      <li><label><input type="checkbox"><span>환전 신청 (수령 장소·날짜 지정)</span></label></li>
-      <li><label><input type="checkbox"><span>공항 수령이면 출발 터미널의 지점과 운영 시간 확인</span></label></li>
-      <li><label><input type="checkbox"><span>수령할 때 여권 지참</span></label></li>
-      <li><label><input type="checkbox"><span>트래블카드 충전<em class="note">현금만 받는 곳도 있으니 현금도 조금 준비</em></span></label></li>
-    </ul>
-  </section>
+    <div class="card">
+      <h3>추천 일정</h3>
+      <ul class="days">
+        <li><div class="d">12/25<span>금</span></div><div class="what">도착 → 오사카성 → 도톤보리 미즈노 저녁<em>천수각 입장은 16:30까지</em></div></li>
+        <li><div class="d">12/26<span>토</span></div><div class="what">고베 하루: 효고현립미술관 → 고베규 점심 → 항구 산책<em>미술관은 월요일·12/28부터 휴관이라 토요일로</em></div></li>
+        <li><div class="d">12/27<span>일</span></div><div class="what">사야마이케 박물관 → 난바 파크스 → 우나기동 저녁<em>난카이 난바역에서 출발·복귀라 동선이 이어져요</em></div></li>
+        <li><div class="d">12/28<span>월</span></div><div class="what">명품 쇼핑 (성희 픽)<em>미술관 대부분 휴관인 날이라 쇼핑에 배정</em></div></li>
+        <li><div class="d">12/29<span>화</span></div><div class="what">귀국</div></li>
+      </ul>
+    </div>
 
-  <section>
-    <h2>함께 챙길 것 <small data-group></small></h2>
-    <ul>
-      <li><label><input type="checkbox"><span>Visit Japan Web 등록<em class="note">입국심사·세관 QR 미리 발급</em></span></label></li>
-      <li><label><input type="checkbox"><span>여권 유효기간 확인</span></label></li>
-      <li><label><input type="checkbox"><span>110V 어댑터 (돼지코)</span></label></li>
-      <li><label><input type="checkbox"><span>동전 지갑</span></label></li>
-    </ul>
-  </section>
+    <section>
+      <h3>오사카성 천수각 <small>12/25 추천</small></h3>
+      <p class="meta">09:00–17:00 (입장 16:30까지) · 어른 600엔</p>
+      <span class="tag ok">25~27일 개관</span><span class="tag no">12/28~1/1 휴관</span>
+    </section>
 
-  <footer><button id="reset" type="button">체크 모두 지우기</button></footer>
+    <section>
+      <h3>난바 파크스 <small>12/27 추천</small></h3>
+      <p class="meta">난카이 난바역 바로 옆 · 옥상 정원과 쇼핑몰</p>
+      <p>사야마이케에서 돌아오는 난카이선 종점이라 같은 날 묶기 좋아요.</p>
+    </section>
+
+    <section>
+      <h3>명품 쇼핑 · 성희 픽 <small>12/28 추천</small></h3>
+      <p class="meta">신사이바시 미도스지 거리 · 다이마루 신사이바시 · 한큐 우메다 본점</p>
+      <p>백화점은 여권을 보여주면 면세가 돼요. 성희 님 리스트를 받아서 여기에 매장별로 적어 둘게요.</p>
+    </section>
+
+    <section>
+      <h3>고베 하루 <small>12/26 추천</small></h3>
+      <p class="meta">오사카(우메다)에서 한큐·JR로 약 30분</p>
+      <p>효고현립미술관(안도 다다오)과 고베규 점심을 중심으로 짰어요. 고베규 식당은 예약하는 게 좋아요.</p>
+    </section>
+  </div>
+
+  <!-- 건축 -->
+  <div class="chapter" id="arch">
+    <h2>건축 · 안도 다다오</h2>
+    <p class="lead">오사카 근교의 안도 다다오 건물이에요. 연말·월요일 휴관과 예약 여부를 함께 표시했어요.</p>
+
+    <section>
+      <h3>사야마이케 박물관 <small>12/27 추천</small></h3>
+      <p class="meta">오사카사야마시 · 10:00–17:00 · 월요일 휴관</p>
+      <span class="tag ok">27일(일) 개관</span><span class="tag no">12/28~1/4 휴관</span>
+      <div class="alert">상설전시실이 천장 공사로 2026년 8월 말까지 닫힐 예정이었어요. 다시 열었는지 출발 전에 확인하세요. 물의 정원과 건물 외관은 공사 중에도 볼 수 있었어요.</div>
+    </section>
+
+    <section>
+      <h3>효고현립미술관 (고베) <small>12/26 추천</small></h3>
+      <p class="meta">10:00–18:00 (입장 17:30까지) · 월요일 휴관</p>
+      <span class="tag ok">25~27일 개관</span><span class="tag no">12/28~1/4 휴관</span>
+      <p>지금 '전위란 무엇인가' 컬렉션전과 특집전을 하고 있어요.</p>
+    </section>
+
+    <section>
+      <h3>고도모 혼노모리 나카노시마 <small>선택</small></h3>
+      <p class="meta">어린이 책의 숲 · 9:30–17:00 · 90분 교대제 · 홈페이지 예약 필수</p>
+      <span class="tag no">월요일·연말 휴관</span>
+      <p>3층까지 벽 전체가 책장인 건물이에요. 25일 오전에 시간이 나면 예약하고 들르세요. 고베 산노미야에도 같은 건물(고도모 혼노모리 고베)이 있어요.</p>
+    </section>
+
+    <section>
+      <h3>빛의 교회 (이바라키) <small>이번엔 어려움</small></h3>
+      <p class="meta">13:30–16:00 · 정해진 견학일만 가능</p>
+      <span class="tag no">1개월 전 예약 필수</span>
+      <p>예약 없이는 들어갈 수 없고, 견학을 중단했다는 정보도 있어요. 이번 여행에서는 빼는 게 좋아요.</p>
+    </section>
+  </div>
+
+  <!-- 음식 -->
+  <div class="chapter" id="food">
+    <h2>음식</h2>
+    <p class="lead">도톤보리 오코노미야키, 우나기동, 고베규.</p>
+
+    <section>
+      <h3>미즈노 (美津の) · 오코노미야키 <small>12/25 저녁</small></h3>
+      <p class="meta">도톤보리 1-4-15 · 11:00–22:00 (주문 마감 21:00) · 휴무 없음</p>
+      <p>1945년부터 이어 온 철판집이에요. 미쉐린 빕구르망에 꾸준히 올랐고, 줄이 길어서 개점 시간이 제일 덜 기다려요.</p>
+      <p><span class="tag">야마이모야키</span><span class="tag">미즈노야키</span> 2인 세트로 둘 다 맛볼 수 있어요.</p>
+    </section>
+
+    <section>
+      <h3>우나기동 <small>12/27 저녁</small></h3>
+      <p><b>우나기 4대째 키쿠카와</b> · 요도야바시 게이트타워점</p>
+      <p class="meta">점심 11:00–15:00 · 저녁 17:00–22:00 · 90분제 · 웹 예약 권장</p>
+      <p>장어 도매상이 직영하는 곳이라 한 마리를 통째로 얹은 '잇폰 우나기'가 대표 메뉴예요.</p>
+      <p style="margin-top:12px"><b>우나기노 나카쇼</b> · 신사이바시</p>
+      <p class="meta">11:00–22:00 · 신사이바시역 도보 5분 · 한국어 응대 가능</p>
+      <p>난바 파크스에서 가까워서 27일 동선에 더 잘 맞아요.</p>
+    </section>
+
+    <section>
+      <h3>고베규 <small>12/26 점심</small></h3>
+      <p class="meta">산노미야·모토마치 일대 철판구이집</p>
+      <p>점심 코스가 저녁보다 훨씬 싸요. 연말이라 예약하는 게 좋아요. 원하는 가격대를 알려주시면 식당을 골라 둘게요.</p>
+    </section>
+  </div>
+
+  <!-- 간식 -->
+  <div class="chapter" id="snack">
+    <h2>간식</h2>
+    <p class="lead">먹어 본 건 체크해 두세요. 이 기기에 저장돼요.</p>
+
+    <section>
+      <h3>편의점 <small data-group></small></h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>세븐일레븐 타마고 산도<em class="note">계란 샌드위치</em></span></label></li>
+        <li><label><input type="checkbox"><span>패밀리마트 파미치키<em class="note">계산대 옆 온장고 순살 치킨</em></span></label></li>
+        <li><label><input type="checkbox"><span>로손 카라아게군<em class="note">한입 가라아게, 맛이 여러 가지</em></span></label></li>
+        <li><label><input type="checkbox"><span>로손 프리미엄 롤케이크</span></label></li>
+        <li><label><input type="checkbox"><span>편의점 푸딩</span></label></li>
+        <li><label><input type="checkbox"><span>오니기리 (연어·명란마요)</span></label></li>
+        <li><label><input type="checkbox"><span>호로요이·하이볼 캔</span></label></li>
+        <li><label><input type="checkbox"><span>기념품용 과자 (킷캣 한정판 등)</span></label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>도톤보리·난바 <small data-group></small></h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>타코야키<em class="note">도톤보리 거리 곳곳, 서서 먹는 집이 많아요</em></span></label></li>
+        <li><label><input type="checkbox"><span>551 호라이 부타만<em class="note">난바 본점, 고기 찐빵</em></span></label></li>
+        <li><label><input type="checkbox"><span>리쿠로 오지상 치즈케이크<em class="note">난바 본점, 갓 구운 수플레 치즈케이크</em></span></label></li>
+        <li><label><input type="checkbox"><span>킨류 라멘<em class="note">용 간판, 24시간</em></span></label></li>
+        <li><label><input type="checkbox"><span>쿠시카츠<em class="note">소스는 한 번만 찍기</em></span></label></li>
+        <li><label><input type="checkbox"><span>글리코 간판 앞 사진</span></label></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- 준비물 -->
+  <div class="chapter" id="prep">
+    <h2>준비물</h2>
+    <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count">0 / 0</span></div>
+    <p class="lead" style="margin-top:8px">체크한 항목은 이 기기에 저장돼요.</p>
+
+    <section>
+      <h3>eSIM <small data-group></small></h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>휴대폰 eSIM 지원·통신사 잠금 해제 확인<em class="note">자급제이거나 잠금이 풀려 있어야 해요</em></span></label></li>
+        <li><label><input type="checkbox"><span>5일 이상 쓸 수 있는 일본 eSIM 구매<em class="note">데이터 용량, 테더링 지원 여부 확인</em></span></label></li>
+        <li><label><input type="checkbox"><span>출국 전 와이파이에서 설치<em class="note">사용 기간이 언제부터 시작되는지는 상품마다 달라요</em></span></label></li>
+        <li><label><input type="checkbox"><span>QR 코드 캡처해서 따로 저장</span></label></li>
+        <li><label><input type="checkbox"><span>한국 유심은 그대로 두고 데이터 로밍만 끄기<em class="note">인증 문자를 받아야 해요</em></span></label></li>
+        <li><label><input type="checkbox"><span>도착 후 eSIM을 데이터 회선으로 지정, 데이터 로밍 켜기</span></label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>여행자보험 <small data-group></small></h3>
+      <div class="alert">출국 전에 가입하세요. 출국한 뒤에는 보통 가입할 수 없어요.</div>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>보험 가입<em class="note">12/25 출발 시각 – 12/29 귀국 시각을 모두 포함</em></span></label></li>
+        <li><label><input type="checkbox"><span>보장 항목 확인<em class="note">해외 의료비, 휴대품 도난·파손, 항공기·수하물 지연</em></span></label></li>
+        <li><label><input type="checkbox"><span>기존 실손보험·카드사 무료 보험과 겹치는지 확인</span></label></li>
+        <li><label><input type="checkbox"><span>보험증권·해외 긴급지원 번호를 휴대폰에 저장</span></label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>엔화 수령 <small data-group></small></h3>
+      <div class="alert">12/25는 공휴일이라 일반 은행 지점이 쉬어요. 24일까지 받거나 공항에서 받으세요.</div>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>환전 신청 (수령 장소·날짜 지정)</span></label></li>
+        <li><label><input type="checkbox"><span>공항 수령이면 출발 터미널의 지점과 운영 시간 확인</span></label></li>
+        <li><label><input type="checkbox"><span>수령할 때 여권 지참</span></label></li>
+        <li><label><input type="checkbox"><span>트래블카드 충전<em class="note">현금만 받는 곳도 있으니 현금도 조금 준비</em></span></label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>예약 <small data-group></small></h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>고베규 점심 예약 (12/26)</span></label></li>
+        <li><label><input type="checkbox"><span>우나기 키쿠카와 예약 (12/27)<em class="note">나카쇼로 가면 생략</em></span></label></li>
+        <li><label><input type="checkbox"><span>사야마이케 박물관 재개관 여부 확인</span></label></li>
+        <li><label><input type="checkbox"><span>고도모 혼노모리 나카노시마 예약 (가면)</span></label></li>
+        <li><label><input type="checkbox"><span>성희 님 쇼핑 리스트 받기</span></label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>함께 챙길 것 <small data-group></small></h3>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>Visit Japan Web 등록<em class="note">입국심사·세관 QR 미리 발급</em></span></label></li>
+        <li><label><input type="checkbox"><span>여권 유효기간 확인</span></label></li>
+        <li><label><input type="checkbox"><span>110V 어댑터 (돼지코)</span></label></li>
+        <li><label><input type="checkbox"><span>동전 지갑</span></label></li>
+        <li><label><input type="checkbox"><span>면세용 여권 (쇼핑 날 꼭 지참)</span></label></li>
+      </ul>
+    </section>
+
+    <footer><button class="reset" id="reset" type="button">체크 모두 지우기</button></footer>
+  </div>
+
+  <p class="src">휴관·영업 정보: <a href="https://www.pref.osaka.lg.jp/o180010/kyoikusomu/news/288-5.html">오사카부(사야마이케)</a> · <a href="https://www.museum.or.jp/museum/5368">오사카성 천수각</a> · <a href="https://web.pref.hyogo.lg.jp/bi01/202610collectionexhibition.html">효고현(미술관)</a> · <a href="https://co-trip.jp/spot/893499">고도모 혼노모리</a> · <a href="https://travel.sygic.com/en/poi/church-of-light-poi:22819">빛의 교회</a> · <a href="https://www.walkerplus.com/article/80675/image455047.html">미즈노</a> · <a href="https://restaurant.ikyu.com/155240/plan12859795">키쿠카와</a> · <a href="https://www.trvlogue.com/ja/osaka-shinsaibashi-nakasho-eel">나카쇼</a> (2026년 12월 21일 확인)</p>
 </main>
 <script>
-  const KEY = "osaka-2026-checklist";
-  const boxes = [...document.querySelectorAll("input[type=checkbox]")];
+  // 챕터 탭
+  const tabs = [...document.querySelectorAll("nav button")];
+  function show(id) {
+    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.ch === id));
+    document.querySelectorAll(".chapter").forEach(c => c.classList.toggle("active", c.id === id));
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.ch)));
+  const hash = location.hash.slice(1);
+  if (["tour", "arch", "food", "snack", "prep"].includes(hash)) show(hash);
+
+  // 간식 체크
+  const SKEY = "osaka-2026-snack";
+  const sboxes = [...document.querySelectorAll("#snack input[type=checkbox]")];
+  let ssaved = [];
+  try { ssaved = JSON.parse(localStorage.getItem(SKEY) || "[]"); } catch (e) {}
+  sboxes.forEach((b, i) => { b.checked = !!ssaved[i]; b.addEventListener("change", supdate); });
+  function supdate() {
+    try { localStorage.setItem(SKEY, JSON.stringify(sboxes.map(b => b.checked))); } catch (e) {}
+    document.querySelectorAll("#snack section").forEach(s => {
+      const bs = [...s.querySelectorAll("input")];
+      s.querySelector("[data-group]").textContent = bs.filter(b => b.checked).length + "/" + bs.length;
+    });
+  }
+  supdate();
+
+  // 체크리스트
+  const KEY = "osaka-2026-checklist-v2";
+  const boxes = [...document.querySelectorAll("#prep input[type=checkbox]")];
   let saved = [];
   try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
   boxes.forEach((b, i) => { b.checked = !!saved[i]; b.addEventListener("change", update); });
-
   function update() {
     const state = boxes.map(b => b.checked);
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     const done = state.filter(Boolean).length;
     document.getElementById("count").textContent = done + " / " + boxes.length;
     document.getElementById("bar").style.width = (done / boxes.length * 100) + "%";
-    document.querySelectorAll("section").forEach(s => {
+    document.querySelectorAll("#prep section").forEach(s => {
       const bs = [...s.querySelectorAll("input")];
       s.querySelector("[data-group]").textContent = bs.filter(b => b.checked).length + "/" + bs.length;
     });
   }
-
   document.getElementById("reset").addEventListener("click", () => {
     if (confirm("체크한 항목을 모두 지울까요?")) { boxes.forEach(b => b.checked = false); update(); }
   });
+  update();
 
   // D-day (KST)
   const start = new Date("2026-12-25T00:00:00+09:00");
   const end = new Date("2026-12-30T00:00:00+09:00");
   const now = new Date();
-  const days = Math.ceil((start - now) / 86400000);
   const cd = document.getElementById("countdown");
-  if (now < start) cd.innerHTML = "출발까지 <b>D-" + days + "</b>";
-  else if (now < end) cd.innerHTML = "<b>여행 중</b> · 즐거운 여행 되세요";
-  else cd.textContent = "다녀오셨어요!";
-
-  update();
+  if (now < start) cd.textContent = "D-" + Math.ceil((start - now) / 86400000);
+  else if (now < end) cd.textContent = "여행 중";
+  else cd.textContent = "다녀왔어요";
 </script>
 </body>
 </html>
