@@ -62,6 +62,13 @@
   .stop img, .stop .ph-ic { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; background: var(--chip); display: grid; place-items: center; font-size: 26px; }
   .stop b { display: block; font-size: 15px; }
   .stop span { font-size: 13px; color: var(--sub); }
+  .tl li.mv { padding-bottom: 10px; }
+  .mvic { width: 22px; text-align: center; font-size: 14px; margin-top: 2px; position: relative; z-index: 1; background: var(--bg); }
+  .move { font-size: 13px; color: var(--sub); padding: 2px 0; }
+  .move b { color: var(--ink); }
+  .move em { display: block; font-style: normal; color: var(--faint); font-size: 12px; }
+  .dot.hotel { background: var(--ink); font-size: 11px; }
+  .tm { display: block; font-size: 11.5px; font-weight: 800; color: var(--brand); }
   .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
 
   /* place cards */
@@ -229,13 +236,72 @@ const P = {
     tags:[["","점심 코스가 저렴"],["no","예약 필요"]], desc:"원하는 가격대를 알려주시면 식당을 골라 둘게요." }
 };
 
-/* 일정 */
+/* 숙소 */
+P.hotel = { cat:"stay", badge:"숙소", name:"웰리나 호텔 프리미어 오사카 난바", jp:"Welina Hotel Premier Osaka Namba", img:null, emoji:"🏨", when:"4박",
+  meta:[["pin","주오구 난바센니치마에 2-10"],["train","난카이 난바역 도보 3~4분"],["clock","체크인 15:00 · 체크아웃 10:00 (예약 내역 확인)"]], q:"Welina Hotel Premier Osaka Namba",
+  tags:[["","도톤보리 도보권"],["","구로몬 시장 도보권"]], desc:"공항철도 난카이선 종점인 난바역 근처라 공항 오가기가 편해요. 체크인 전에 도착하면 프런트에 짐부터 맡기세요." };
+
+/* 일정: s=장소, m=이동, h=숙소, t=시간 표시 */
 const DAYS = [
-  { d:"25", w:"금", title:"도착 · 오사카성 · 도톤보리", stops:["daiki","castle","chibo"], note:"도착 시간에 따라 다이키스이산 점심은 27일로 옮겨도 돼요." },
-  { d:"26", w:"토", title:"고베 하루", stops:["hyogo","beef","kobe"], note:"미술관이 월요일·12/28부터 휴관이라 토요일로 잡았어요." },
-  { d:"27", w:"일", title:"안도 다다오 · 난바", stops:["sayama","namba","kikukawa"], note:"난카이 난바역에서 출발·복귀해요. 장어는 나카쇼로 바꾸면 이동이 더 짧아요." },
-  { d:"28", w:"월", title:"시장 · 쇼핑", stops:["kuromon","shop"], note:"미술관·박물관 대부분이 쉬는 날이라 시장과 쇼핑에 배정했어요." },
-  { d:"29", w:"화", title:"귀국", stops:[], note:"출국 전 간사이공항 키오스크에서 면세 환급 확인을 꼭 받으세요." }
+  { d:"25", w:"금", title:"출국 · 오사카성 · 도톤보리", note:"인천공항 출발 기준이에요. 항공편 시간을 알려주시면 시각을 맞춰 드릴게요.", plan:[
+    {m:"🏠", t:"출발", x:"집(잠실) 출발 · 비행기 출발 3시간 전쯤 집에서 나서기"},
+    {m:"🚌", x:"공항버스: 잠실역 5번 출구 '잠실역.롯데월드' 정류장 → 6200번 → 인천공항 약 1시간 20분 (성인 17,000원, 현금·교통카드)", s2:"첫차 04:15 · 캐리어는 하부 짐칸에"},
+    {m:"🚇", x:"지하철: 9호선 급행 → 김포공항 → 공항철도 → 인천공항 약 1시간 30분", s2:"버스 둘 중 하나 고르기 · 출근 시간대면 지하철이 더 정확해요"},
+    {m:"🛫", x:"인천공항 체크인·출국 → 간사이공항 약 1시간 50분 비행", s2:"항공사 터미널(T1/T2) 꼭 확인"},
+    {m:"✈️", t:"도착", x:"간사이공항 도착 · 입국심사·수하물 약 1시간", s2:"Visit Japan Web QR을 미리 띄워 두세요"},
+    {m:"🚆", x:"난카이 라피트 약 34~40분 (1,450엔 안팎, 전석 지정석) 또는 공항급행 약 45~50분 (970엔)", s2:"짐이 크면 라피트를 미리 예매하세요"},
+    {m:"🚶", x:"난카이 난바역 → 숙소 도보 3~4분"},
+    {h:1, t:"짐 맡기기", x:"체크인은 15:00부터라 프런트에 짐만 맡겨요"},
+    {m:"🚶", x:"숙소 → 도톤보리 도보 약 7분"},
+    {s:"daiki", t:"점심"},
+    {m:"🚇", x:"닛폰바시역 → 지하철 사카이스지선·주오선 → 다니마치욘초메역 약 15분, 역에서 천수각까지 도보 약 15분"},
+    {s:"castle", t:"14:00", s2:"입장은 16:30까지"},
+    {m:"🚇", x:"다니마치욘초메역 → 닛폰바시역 약 15분 → 숙소 체크인"},
+    {m:"🚶", x:"숙소 → 도톤보리 도보 약 7분"},
+    {s:"chibo", t:"저녁"},
+    {h:1, t:"밤", x:"도톤보리 야경 보고 숙소로 (도보)"}
+  ]},
+  { d:"26", w:"토", title:"고베 하루", note:"미술관이 월요일·12/28부터 휴관이라 토요일로 잡았어요. 한신선 한 번만 타면 돼요.", plan:[
+    {h:1, t:"09:00", x:"숙소 출발"},
+    {m:"🚆", x:"오사카난바역 → 한신 난바선 직통 → 이와야역 약 40분 (환승 없음, 운행에 따라 아마가사키 환승)"},
+    {m:"🚶", x:"이와야역 → 미술관 도보 약 8분"},
+    {s:"hyogo", t:"10:00", s2:"원형 테라스와 나선 계단은 꼭 보세요"},
+    {m:"🚆", x:"이와야역 → 산노미야 한신선 약 5분"},
+    {s:"beef", t:"12:30", s2:"점심 코스 예약"},
+    {m:"🚶", x:"산노미야 → 모토마치 상점가 → 메리켄 파크 도보 약 20분"},
+    {s:"kobe", t:"오후"},
+    {m:"🚆", x:"모토마치역 → 한신선 → 오사카난바역 약 45분 → 숙소 도보"}
+  ]},
+  { d:"27", w:"일", title:"안도 다다오 · 난바", note:"난카이 난바역에서 출발해서 돌아오는 날이에요.", plan:[
+    {h:1, t:"09:30", x:"숙소 출발"},
+    {m:"🚶", x:"숙소 → 난카이 난바역 도보 3~4분"},
+    {m:"🚆", x:"난카이 고야선 급행 → 오사카사야마시역 약 25~30분"},
+    {m:"🚶", x:"역 → 박물관 도보 약 10분"},
+    {s:"sayama", t:"10:30", s2:"상설전시실 재개관 여부 미리 확인"},
+    {m:"🚆", x:"오사카사야마시역 → 난카이 난바역 약 25~30분"},
+    {s:"namba", t:"점심~오후", s2:"역과 바로 이어져요. 점심은 여기서 해결"},
+    {m:"🚇", x:"난바역 → 미도스지선 → 요도야바시역 약 10분 (나카쇼로 가면 숙소에서 도보)"},
+    {s:"kikukawa", t:"저녁", s2:"90분제, 웹 예약"},
+    {m:"🚇", x:"요도야바시역 → 난바역 약 10분 → 숙소 도보"}
+  ]},
+  { d:"28", w:"월", title:"시장 · 쇼핑", note:"미술관·박물관 대부분이 쉬는 날이라 시장과 쇼핑에 배정했어요. 이날은 거의 다 걸어서 다녀요.", plan:[
+    {h:1, t:"08:30", x:"숙소 출발"},
+    {m:"🚶", x:"숙소 → 구로몬 시장 도보 약 5~10분"},
+    {s:"kuromon", t:"아침", s2:"참치덮밥·과일로 아침"},
+    {m:"🚶", x:"구로몬 → 신사이바시 도보 약 15분"},
+    {s:"shop", t:"11:00", s2:"여권 꼭 챙기기"},
+    {m:"🚇", x:"(필요하면) 신사이바시역 → 미도스지선 → 우메다역 약 10분, 한큐 우메다 본점"},
+    {h:1, t:"저녁", x:"쇼핑백 숙소에 두고 도톤보리에서 간식 투어 (간식 탭 참고)"}
+  ]},
+  { d:"29", w:"화", title:"귀국", note:"체크아웃은 10:00이에요. 국제선은 출발 2시간 전까지 공항에 도착하세요.", plan:[
+    {h:1, t:"체크아웃", x:"10:00까지 체크아웃 · 쇼핑한 물건은 기내 반입 가방에"},
+    {m:"🚶", x:"숙소 → 난카이 난바역 도보 3~4분"},
+    {m:"🚆", x:"난카이 라피트 약 34~40분 또는 공항급행 약 45~50분 → 간사이공항역", s2:"제2터미널이면 셔틀버스 시간 추가"},
+    {m:"🧾", x:"출국 심사 전 면세 키오스크에서 여권으로 환급 확인", s2:"2026년 11월부터 바뀐 방식"},
+    {m:"✈️", t:"출발", x:"간사이공항 출발 → 인천공항 약 2시간"},
+    {m:"🚌", x:"인천공항 → 6200번 공항버스 → 잠실역 또는 공항철도 → 김포공항 → 9호선", s2:"버스는 제1·2터미널 1층 버스 정류장에서 타요"},
+    {m:"🏠", t:"도착", x:"집(잠실) 도착"}
+  ]}
 ];
 
 /* 체크리스트 */
@@ -300,11 +366,15 @@ function renderPlan() {
     <div class="dayrow" role="tablist">${DAYS.map((d,i) => `<button class="daychip" role="tab" aria-selected="${i===curDay}" data-i="${i}"><small>DAY ${i+1} · ${d.w}</small><b>12/${d.d}</b></button>`).join("")}</div>
     <div class="ph" style="margin-top:10px"><h2 style="font-size:18px">${day.title}</h2></div>
     ${day.note ? `<div class="daynote">${day.note}</div>` : ""}
-    <ol class="tl">${day.stops.map((id,i) => { const p = P[id]; return `<li><span class="dot">${i+1}</span>
-      <div class="stop" data-go="${id}">${p.img ? imgTag(p.img, p.name) : `<div class="ph-ic">${p.emoji}</div>`}<div><b>${p.name}</b><span>${p.badge} · ${p.meta[0][1].split(" · ")[0]}</span></div></div></li>`; }).join("")}</ol>
-    ${day.stops.length ? "" : `<div class="card"><div class="img">${imgTag("dotonbori","도톤보리")}<span class="credit">© ${IMG.dotonbori[1]}</span></div><div class="body"><h3>또 와요, 오사카</h3><p>항공편 시간이 정해지면 마지막 날 일정을 채워 둘게요.</p></div></div>`}`;
+    <ol class="tl">${(() => { let n = 0; return day.plan.map(it => {
+      if (it.m) return `<li class="mv"><span class="mvic">${it.m}</span><div class="move">${it.t ? `<b>${it.t}</b> ` : ""}${it.x}${it.s2 ? `<em>${it.s2}</em>` : ""}</div></li>`;
+      if (it.h) return `<li><span class="dot hotel">🏨</span><div class="stop" data-go="hotel"><div class="ph-ic">🏨</div><div><small class="tm">${it.t||""}</small><b>숙소 · 웰리나 호텔</b><span>${it.x||""}</span></div></div></li>`;
+      const p = P[it.s]; n++;
+      return `<li><span class="dot">${n}</span><div class="stop" data-go="${it.s}">${p.img ? imgTag(p.img, p.name) : `<div class="ph-ic">${p.emoji}</div>`}<div><small class="tm">${it.t||""}</small><b>${p.name}</b><span>${it.s2 || p.badge + " · " + p.meta[0][1].split(" · ")[0]}</span></div></div></li>`;
+    }).join(""); })()}</ol>
+    <div class="actions" style="margin:4px 0 0"><a class="btn sec" href="${mapUrl(P.hotel.q)}" target="_blank" rel="noopener">${I.map} 숙소 지도</a></div>`;
   document.querySelectorAll(".daychip").forEach(b => b.onclick = () => { curDay = +b.dataset.i; renderPlan(); });
-  document.querySelectorAll("[data-go]").forEach(s => s.onclick = () => goCard(s.dataset.go));
+  document.querySelectorAll("[data-go]").forEach(s => s.onclick = () => s.dataset.go === "hotel" ? (show("tour"), goCard("hotel")) : goCard(s.dataset.go));
 }
 function goCard(id) {
   show(P[id].cat);
