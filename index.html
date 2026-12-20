@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0f1115">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <title>오사카 여행 · 12/25–29</title>
 <style>
   :root {
@@ -73,11 +75,13 @@
   .dot.hotel { background: var(--ink); font-size: 11px; }
   .tm { display: block; font-size: 11.5px; font-weight: 800; color: var(--brand); }
   .mapcard { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 0 0 16px; }
-  .mapcard iframe { width: 100%; height: 260px; border: 0; display: block; background: var(--chip); }
+  #daymap { width: 100%; height: 280px; background: var(--chip); z-index: 0; }
+  .mapnote { margin: 0; padding: 0 14px 12px; font-size: 12px; color: var(--faint); }
+  .pin { width: 30px; height: 30px; border-radius: 50%; background: #ff4d5e; color: #fff; font: 800 13px/30px -apple-system, sans-serif; text-align: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .pin-h { background: #14161a; font-size: 14px; }
   .maprow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
-  .maprow span { font-size: 13px; color: var(--sub); font-weight: 600; white-space: nowrap; }
-  .maprow .btn { flex: 1; }
-  @media (min-width: 900px) { .mapcard iframe { height: 380px; } }
+    .maprow .btn { flex: 1; }
+  @media (min-width: 900px) { #daymap { height: 400px; } }
   .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
 
   /* place cards */
@@ -291,16 +295,46 @@ P.hotel = { cat:"tour", badge:"숙소", name:"웰리나 호텔 프리미어 오�
   tags:[["","도톤보리 도보권"],["","구로몬 시장 도보권"]], desc:"공항철도 난카이선 종점인 난바역 근처라 공항 오가기가 편해요. 체크인 전에 도착하면 프런트에 짐부터 맡기세요." };
 
 const HOTEL_Q = "Welina Hotel Premier Osaka Namba";
-const ROUTES = {
-  "25": ["関西国際空港", HOTEL_Q, "大起水産回転寿司 道頓堀店", "大阪城天守閣", "千房 道頓堀ビル店", HOTEL_Q],
-  "26": [HOTEL_Q, "兵庫県立美術館", "三宮駅", "メリケンパーク", HOTEL_Q],
-  "27": [HOTEL_Q, "大阪府立狭山池博物館", "なんばパークス", "うなぎ四代目菊川 淀屋橋ゲートタワー店", HOTEL_Q],
-  "28": [HOTEL_Q, "黒門市場", "大丸心斎橋店", "阪急うめだ本店", HOTEL_Q],
-  "29": [HOTEL_Q, "なんば駅 南海", "関西国際空港"]
+/* [이름, 구글 검색어, 위도, 경도] */
+const L = {
+  kix:["간사이공항","関西国際空港",34.43433,135.2442], hotel:["숙소",HOTEL_Q,34.66434,135.5039],
+  daiki:["다이키스이산","大起水産回転寿司 道頓堀店",34.66853,135.50291], castle:["오사카성","大阪城天守閣",34.68718,135.5254],
+  chibo:["치보","千房 道頓堀ビル店",34.66884,135.5039], hyogo:["효고현립미술관","兵庫県立美術館",34.69934,135.21808],
+  sannomiya:["산노미야(고베규)","三宮駅",34.69456,135.19522], meriken:["메리켄 파크","メリケンパーク",34.68331,135.18932],
+  sayama:["사야마이케 박물관","大阪府立狭山池博物館",34.50739,135.55152], nambaparks:["난바 파크스","なんばパークス",34.66168,135.50208],
+  kikukawa:["키쿠카와","うなぎ四代目菊川 淀屋橋ゲートタワー店",34.692,135.50031], kuromon:["구로몬 시장","黒門市場",34.6667,135.50705],
+  daimaru:["다이마루 신사이바시","大丸心斎橋店",34.6725,135.50089], hankyu:["한큐 우메다","阪急うめだ本店",34.70271,135.49843]
 };
-const dirUrl = (r, mode) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(r[0]) + "&destination=" + encodeURIComponent(r[r.length-1]) +
-  (r.length > 2 ? "&waypoints=" + encodeURIComponent(r.slice(1, -1).join("|")) : "") + "&travelmode=" + mode;
-const embedUrl = r => "https://maps.google.com/maps?saddr=" + encodeURIComponent(r[0]) + "&daddr=" + r.slice(1).map(encodeURIComponent).join("+to:") + "&hl=ko&output=embed";
+const ROUTES = {
+  "25": {mode:"driving", r:["kix","hotel","daiki","castle","chibo","hotel"]},
+  "26": {mode:"driving", r:["hotel","hyogo","sannomiya","meriken","hotel"]},
+  "27": {mode:"driving", r:["hotel","sayama","nambaparks","kikukawa","hotel"]},
+  "28": {mode:"walking", r:["hotel","kuromon","daimaru","hankyu","hotel"]},
+  "29": {mode:"driving", r:["hotel","kix"]}
+};
+const dirUrl = rt => { const q = rt.r.map(k => L[k][1]); return "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(q[0]) + "&destination=" + encodeURIComponent(q[q.length-1]) +
+  (q.length > 2 ? "&waypoints=" + encodeURIComponent(q.slice(1, -1).join("|")) : "") + "&travelmode=" + rt.mode; };
+let lmap = null;
+function drawMap(d) {
+  if (!window.L || !window.L.map) { setTimeout(() => drawMap(d), 300); return; }
+  const el = document.getElementById("daymap"); if (!el) return;
+  if (lmap) { lmap.remove(); lmap = null; }
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  lmap = window.L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+  window.L.tileLayer(dark ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+    { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>' }).addTo(lmap);
+  const keys = ROUTES[d].r, pts = keys.map(k => [L[k][2], L[k][3]]);
+  window.L.polyline(pts, { color: "#ff4d5e", weight: 4, opacity: .85, dashArray: "8 8" }).addTo(lmap);
+  const seen = {}; let n = 0;
+  keys.forEach(k => {
+    if (seen[k]) return; seen[k] = 1;
+    const isH = k === "hotel", isA = k === "kix";
+    const label = isH ? "🏨" : isA ? "✈️" : String(++n);
+    const icon = window.L.divIcon({ className: "", html: `<div class="pin${isH||isA ? " pin-h" : ""}">${label}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] });
+    window.L.marker([L[k][2], L[k][3]], { icon }).addTo(lmap).bindTooltip(L[k][0], { direction: "top", offset: [0, -14] });
+  });
+  lmap.fitBounds(pts, { padding: [36, 36] });
+}
 
 /* 일정: s=장소, m=이동, h=숙소, t=시간 표시 */
 const DAYS = [
@@ -427,8 +461,9 @@ function renderPlan() {
     <div class="planwrap"><div class="dayrow" role="tablist">${DAYS.map((d,i) => `<button class="daychip" role="tab" aria-selected="${i===curDay}" data-i="${i}"><small>DAY ${i+1} · ${d.w}</small><b>12/${d.d}</b></button>`).join("")}</div><div class="daybody">
     <div class="ph" style="margin-top:10px"><h2 style="font-size:18px">${day.title}</h2></div>
     ${day.note ? `<div class="daynote">${day.note}</div>` : ""}
-    <div class="mapcard"><iframe title="${day.d}일 코스 지도" src="${embedUrl(ROUTES[day.d])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      <div class="maprow"><span>${ROUTES[day.d].length}곳 코스</span><a class="btn pri" href="${dirUrl(ROUTES[day.d], "walking")}" target="_blank" rel="noopener">${I.map} 구글 지도에서 코스 열기</a></div></div>
+    <div class="mapcard"><div id="daymap" role="img" aria-label="${day.d}일 코스 지도"></div>
+      <div class="maprow"><a class="btn pri" href="${dirUrl(ROUTES[day.d])}" target="_blank" rel="noopener">${I.map} 구글 지도에서 코스 열기</a></div>
+      <p class="mapnote">구글 지도 앱에서 순서대로 경유지가 찍혀요. 전철 경로는 각 구간을 눌러 '대중교통'으로 바꿔 보세요.</p></div>
     <ol class="tl">${(() => { let n = 0; return day.plan.map(it => {
       if (it.m) return `<li class="mv"><span class="mvic">${it.m}</span><div class="move">${it.t ? `<b>${it.t}</b> ` : ""}${it.x}${it.s2 ? `<em>${it.s2}</em>` : ""}</div></li>`;
       if (it.h) return `<li><span class="dot hotel">🏨</span><div class="stop" data-go="hotel"><div class="ph-ic">🏨</div><div><small class="tm">${it.t||""}</small><b>숙소 · 웰리나 호텔</b><span>${it.x||""}</span></div></div></li>`;
@@ -437,6 +472,7 @@ function renderPlan() {
     }).join(""); })()}</ol>
     <div class="actions" style="margin:4px 0 0"><a class="btn sec" href="${mapUrl(P.hotel.q)}" target="_blank" rel="noopener">${I.map} 숙소 지도</a></div></div></div>`;
   document.querySelectorAll(".daychip").forEach(b => b.onclick = () => { curDay = +b.dataset.i; renderPlan(); });
+  drawMap(day.d);
   document.querySelectorAll("[data-go]").forEach(s => s.onclick = () => goCard(s.dataset.go));
 }
 function goCard(id) {
