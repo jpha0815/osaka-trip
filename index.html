@@ -72,6 +72,12 @@
   .move em { display: block; font-style: normal; color: var(--faint); font-size: 12px; }
   .dot.hotel { background: var(--ink); font-size: 11px; }
   .tm { display: block; font-size: 11.5px; font-weight: 800; color: var(--brand); }
+  .mapcard { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 0 0 16px; }
+  .mapcard iframe { width: 100%; height: 260px; border: 0; display: block; background: var(--chip); }
+  .maprow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .maprow span { font-size: 13px; color: var(--sub); font-weight: 600; white-space: nowrap; }
+  .maprow .btn { flex: 1; }
+  @media (min-width: 900px) { .mapcard iframe { height: 380px; } }
   .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
 
   /* place cards */
@@ -284,6 +290,18 @@ P.hotel = { cat:"tour", badge:"숙소", name:"웰리나 호텔 프리미어 오�
   meta:[["pin","주오구 난바센니치마에 2-10"],["train","난카이 난바역 도보 3~4분"],["clock","체크인 15:00 · 체크아웃 10:00 (예약 내역 확인)"]], q:"Welina Hotel Premier Osaka Namba",
   tags:[["","도톤보리 도보권"],["","구로몬 시장 도보권"]], desc:"공항철도 난카이선 종점인 난바역 근처라 공항 오가기가 편해요. 체크인 전에 도착하면 프런트에 짐부터 맡기세요." };
 
+const HOTEL_Q = "Welina Hotel Premier Osaka Namba";
+const ROUTES = {
+  "25": ["関西国際空港", HOTEL_Q, "大起水産回転寿司 道頓堀店", "大阪城天守閣", "千房 道頓堀ビル店", HOTEL_Q],
+  "26": [HOTEL_Q, "兵庫県立美術館", "三宮駅", "メリケンパーク", HOTEL_Q],
+  "27": [HOTEL_Q, "大阪府立狭山池博物館", "なんばパークス", "うなぎ四代目菊川 淀屋橋ゲートタワー店", HOTEL_Q],
+  "28": [HOTEL_Q, "黒門市場", "大丸心斎橋店", "阪急うめだ本店", HOTEL_Q],
+  "29": [HOTEL_Q, "なんば駅 南海", "関西国際空港"]
+};
+const dirUrl = (r, mode) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(r[0]) + "&destination=" + encodeURIComponent(r[r.length-1]) +
+  (r.length > 2 ? "&waypoints=" + encodeURIComponent(r.slice(1, -1).join("|")) : "") + "&travelmode=" + mode;
+const embedUrl = r => "https://maps.google.com/maps?saddr=" + encodeURIComponent(r[0]) + "&daddr=" + r.slice(1).map(encodeURIComponent).join("+to:") + "&hl=ko&output=embed";
+
 /* 일정: s=장소, m=이동, h=숙소, t=시간 표시 */
 const DAYS = [
   { d:"25", w:"금", title:"출국 · 오사카성 · 도톤보리", note:"인천공항 출발 기준이에요. 항공편 시간을 알려주시면 시각을 맞춰 드릴게요.", plan:[
@@ -409,6 +427,8 @@ function renderPlan() {
     <div class="planwrap"><div class="dayrow" role="tablist">${DAYS.map((d,i) => `<button class="daychip" role="tab" aria-selected="${i===curDay}" data-i="${i}"><small>DAY ${i+1} · ${d.w}</small><b>12/${d.d}</b></button>`).join("")}</div><div class="daybody">
     <div class="ph" style="margin-top:10px"><h2 style="font-size:18px">${day.title}</h2></div>
     ${day.note ? `<div class="daynote">${day.note}</div>` : ""}
+    <div class="mapcard"><iframe title="${day.d}일 코스 지도" src="${embedUrl(ROUTES[day.d])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="maprow"><span>${ROUTES[day.d].length}곳 코스</span><a class="btn pri" href="${dirUrl(ROUTES[day.d], "walking")}" target="_blank" rel="noopener">${I.map} 구글 지도에서 코스 열기</a></div></div>
     <ol class="tl">${(() => { let n = 0; return day.plan.map(it => {
       if (it.m) return `<li class="mv"><span class="mvic">${it.m}</span><div class="move">${it.t ? `<b>${it.t}</b> ` : ""}${it.x}${it.s2 ? `<em>${it.s2}</em>` : ""}</div></li>`;
       if (it.h) return `<li><span class="dot hotel">🏨</span><div class="stop" data-go="hotel"><div class="ph-ic">🏨</div><div><small class="tm">${it.t||""}</small><b>숙소 · 웰리나 호텔</b><span>${it.x||""}</span></div></div></li>`;
