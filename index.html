@@ -2,380 +2,378 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>오사카 여행 · 12/25–29</title>
 <style>
   :root {
-    --bg: #faf7f2; --card: #ffffff; --ink: #1f1d1a; --muted: #77716a;
-    --line: #e8e2d8; --accent: #c8102e; --done: #a59f96; --warn-bg: #fdf0f1; --ok: #2f7d4f;
+    --bg: #f4f5f7; --card: #fff; --ink: #14161a; --sub: #5d636e; --faint: #9aa0aa;
+    --line: #e6e8ec; --brand: #ff4d5e; --brand-ink: #fff; --chip: #f0f1f4;
+    --ok: #12a150; --warn: #e5484d; --warn-bg: #fff0f0; --radius: 18px;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #17161a; --card: #222127; --ink: #f1eee9; --muted: #9b958d; --line: #33313a; --accent: #ff5a6e; --done: #6d6870; --warn-bg: #3a2228; --ok: #6cc28f; }
+    :root { --bg: #0f1115; --card: #1a1d23; --ink: #f2f3f5; --sub: #a3a9b4; --faint: #6c727d; --line: #2a2e36; --chip: #252931; --warn-bg: #3a1d20; --shadow: none; }
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-    line-height: 1.55; -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 640px; margin: 0 auto; padding: 28px 18px 64px; }
-  header { margin-bottom: 18px; }
-  .sun { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); margin-bottom: 14px; }
-  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 0; font-size: 15px; }
-  .sub b { color: var(--ink); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .app { max-width: 520px; margin: 0 auto; min-height: 100vh; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 
-  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); margin: 0 -18px 18px; padding: 10px 18px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; }
-  nav button { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
-  nav button[aria-selected=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .chapter { display: none; }
-  .chapter.active { display: block; }
-  .chapter > h2 { font-size: 22px; margin: 4px 0 4px; letter-spacing: -0.01em; }
-  .lead { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  /* hero */
+  .hero { position: relative; height: 330px; overflow: hidden; color: #fff; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.75) 100%); }
+  .hero .in { position: absolute; left: 20px; right: 20px; bottom: 22px; z-index: 1; }
+  .dday { display: inline-block; background: var(--brand); color: #fff; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em; }
+  .hero h1 { margin: 10px 0 4px; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; }
+  .hero p { margin: 0; font-size: 15px; opacity: .9; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: -26px 16px 0; position: relative; z-index: 2; }
+  .stat { background: var(--card); border-radius: 14px; padding: 12px; box-shadow: var(--shadow); text-align: center; }
+  .stat b { display: block; font-size: 18px; letter-spacing: -0.02em; }
+  .stat span { font-size: 12px; color: var(--sub); }
 
-  section, .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
-  h3 { font-size: 17px; margin: 0 0 2px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  h3 small { font-weight: 500; color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .meta { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
-  p { margin: 6px 0; font-size: 15px; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin: 0 4px 4px 0; background: var(--line); color: var(--ink); }
-  .tag.ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
-  .tag.no { background: var(--warn-bg); color: var(--accent); }
-  .alert { background: var(--warn-bg); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; font-size: 14px; margin: 8px 0; }
+  .page { display: none; padding: 8px 16px 0; animation: fade .2s ease; }
+  .page.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .ph { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 4px 12px; }
+  .ph h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+  .ph span { color: var(--sub); font-size: 13px; }
+  .lead { color: var(--sub); font-size: 14px; margin: -4px 4px 14px; }
 
-  .days { list-style: none; padding: 0; margin: 0; }
-  .days li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .days li:first-child { border-top: none; padding-top: 4px; }
-  .days .d { font-weight: 700; font-size: 15px; }
-  .days .d span { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
-  .days .what { font-size: 15px; }
-  .days .what em { display: block; font-style: normal; color: var(--muted); font-size: 13px; }
+  /* day chips */
+  .dayrow { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: none; }
+  .dayrow::-webkit-scrollbar { display: none; }
+  .daychip { flex: none; border: 0; background: var(--card); color: var(--ink); border-radius: 14px; padding: 10px 14px; font: inherit; cursor: pointer; box-shadow: var(--shadow); text-align: left; min-width: 76px; }
+  .daychip small { display: block; font-size: 11px; color: var(--sub); font-weight: 600; }
+  .daychip b { font-size: 16px; }
+  .daychip[aria-selected=true] { background: var(--ink); color: var(--bg); }
+  .daychip[aria-selected=true] small { color: var(--faint); }
 
-  .progress { margin-top: 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
-  .bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
-  ul.check { list-style: none; padding: 0; margin: 6px 0 0; }
-  ul.check li { border-top: 1px solid var(--line); }
-  ul.check li:first-child { border-top: none; }
-  label { display: flex; gap: 12px; padding: 11px 0; cursor: pointer; font-size: 15px; }
-  input[type=checkbox] {
-    appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0;
-    border: 2px solid var(--line); border-radius: 6px; display: grid; place-content: center; cursor: pointer; background: var(--card);
-  }
-  input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
-  input[type=checkbox]:checked::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
-  input:checked + span { color: var(--done); text-decoration: line-through; }
-  .note { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; font-style: normal; }
-  footer { text-align: center; margin-top: 20px; }
-  .reset { background: none; border: 1px solid var(--line); color: var(--muted); padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; }
-  .src { color: var(--muted); font-size: 12px; margin-top: 28px; }
-  .src a { color: var(--muted); }
+  /* timeline */
+  .tl { position: relative; margin: 6px 0 0; padding: 0; list-style: none; }
+  .tl li { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding-bottom: 14px; }
+  .tl li::before { content: ""; position: absolute; left: 10px; top: 22px; bottom: -2px; width: 2px; background: var(--line); }
+  .tl li:last-child::before { display: none; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; margin-top: 14px; }
+  .stop { display: flex; gap: 12px; background: var(--card); border-radius: 16px; padding: 10px; box-shadow: var(--shadow); cursor: pointer; align-items: center; }
+  .stop img, .stop .ph-ic { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; background: var(--chip); display: grid; place-items: center; font-size: 26px; }
+  .stop b { display: block; font-size: 15px; }
+  .stop span { font-size: 13px; color: var(--sub); }
+  .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
+
+  /* place cards */
+  .card { background: var(--card); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .card .img { position: relative; aspect-ratio: 16/10; background: var(--chip); }
+  .card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .badge { position: absolute; left: 12px; top: 12px; background: rgba(0,0,0,.55); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .card .when { position: absolute; right: 12px; top: 12px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .card .credit { position: absolute; right: 8px; bottom: 6px; color: rgba(255,255,255,.8); font-size: 10px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  .card .body { padding: 14px 16px 16px; }
+  .card h3 { margin: 0; font-size: 19px; letter-spacing: -0.02em; }
+  .card .jp { color: var(--faint); font-size: 13px; margin-left: 4px; font-weight: 500; }
+  .meta { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; font-size: 13.5px; color: var(--sub); }
+  .meta div { display: flex; gap: 8px; align-items: flex-start; }
+  .meta svg { flex: none; margin-top: 2px; }
+  .card p { margin: 8px 0 0; font-size: 14.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 8px; background: var(--chip); color: var(--ink); }
+  .tag.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+  .tag.no { background: var(--warn-bg); color: var(--warn); }
+  .alert { background: var(--warn-bg); color: var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin-top: 10px; }
+  .actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 12px; padding: 11px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .btn.pri { background: var(--brand); color: var(--brand-ink); }
+  .btn.sec { background: var(--chip); color: var(--ink); }
+  .card.flash { outline: 3px solid var(--brand); outline-offset: 2px; transition: outline-color .6s; }
+
+  /* checklists */
+  .group { background: var(--card); border-radius: var(--radius); padding: 6px 16px 6px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .group .gh { display: flex; align-items: center; gap: 10px; padding: 12px 0 6px; }
+  .group .gh .ic { width: 36px; height: 36px; border-radius: 10px; background: var(--chip); display: grid; place-items: center; font-size: 18px; }
+  .group .gh b { font-size: 16px; flex: 1; }
+  .group .gh small { color: var(--sub); font-weight: 600; }
+  .group img.banner { width: calc(100% + 32px); margin: 0 -16px 6px; aspect-ratio: 16/7; object-fit: cover; display: block; }
+  .group:has(img.banner) { padding-top: 0; overflow: hidden; }
+  .items { list-style: none; padding: 0; margin: 0; }
+  .items li { border-top: 1px solid var(--line); }
+  .items li:first-child { border-top: 0; }
+  label.ck { display: flex; gap: 12px; padding: 12px 0; cursor: pointer; font-size: 15px; }
+  label.ck input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0; border: 2px solid var(--line); border-radius: 50%; display: grid; place-content: center; cursor: pointer; background: var(--card); transition: .15s; }
+  label.ck input:checked { background: var(--brand); border-color: var(--brand); }
+  label.ck input:checked::after { content: ""; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+  label.ck input:checked + span { color: var(--faint); text-decoration: line-through; }
+  label.ck em { display: block; font-style: normal; font-size: 12.5px; color: var(--sub); margin-top: 1px; text-decoration: none; }
+  .ring { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .ring svg { flex: none; }
+  .ring b { font-size: 17px; display: block; }
+  .ring span { color: var(--sub); font-size: 13px; }
+  .reset { display: block; margin: 6px auto 0; background: none; border: 0; color: var(--sub); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+
+  .credits { font-size: 11px; color: var(--faint); padding: 24px 6px 8px; line-height: 1.6; }
+  .credits a { color: var(--faint); }
+
+  /* tab bar */
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar .in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
+  .tabbar button { border: 0; background: none; color: var(--faint); font: inherit; font-size: 10.5px; font-weight: 700; padding: 9px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+  .tabbar button[aria-selected=true] { color: var(--brand); }
+  .tabbar svg { width: 23px; height: 23px; }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="sun" aria-hidden="true"></div>
-    <h1>오사카 여행</h1>
-    <p class="sub">2026년 12월 25일(금) – 29일(화) · 4박 5일 · <b id="countdown"></b></p>
-  </header>
-
-  <nav role="tablist">
-    <button role="tab" data-ch="tour" aria-selected="true">관광</button>
-    <button role="tab" data-ch="arch" aria-selected="false">건축</button>
-    <button role="tab" data-ch="food" aria-selected="false">음식</button>
-    <button role="tab" data-ch="snack" aria-selected="false">간식</button>
-    <button role="tab" data-ch="prep" aria-selected="false">준비물</button>
-  </nav>
-
-  <!-- 관광 -->
-  <div class="chapter active" id="tour">
-    <h2>관광</h2>
-    <p class="lead">오사카성·미술관은 12/28부터 연말 휴관이에요. 문 여는 곳은 25~27일에 몰고, 28일은 쇼핑에 썼어요.</p>
-
-    <div class="card">
-      <h3>추천 일정</h3>
-      <ul class="days">
-        <li><div class="d">12/25<span>금</span></div><div class="what">도착 → 오사카성 → 도톤보리 치보 저녁<em>천수각 입장은 16:30까지</em></div></li>
-        <li><div class="d">12/26<span>토</span></div><div class="what">고베 하루: 효고현립미술관 → 고베규 점심 → 항구 산책<em>미술관은 월요일·12/28부터 휴관이라 토요일로</em></div></li>
-        <li><div class="d">12/27<span>일</span></div><div class="what">사야마이케 박물관 → 난바 파크스 → 우나기동 저녁<em>난카이 난바역에서 출발·복귀라 동선이 이어져요</em></div></li>
-        <li><div class="d">12/28<span>월</span></div><div class="what">구로몬 시장 아침 → 명품 쇼핑 (성희 픽)<em>미술관 대부분 휴관인 날이라 시장·쇼핑에 배정</em></div></li>
-        <li><div class="d">12/29<span>화</span></div><div class="what">귀국</div></li>
-      </ul>
+<div class="app">
+  <header class="hero">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg/960px-Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg" alt="밤의 도톤보리">
+    <div class="in">
+      <span class="dday" id="dday">D-4</span>
+      <h1>오사카 · 고베</h1>
+      <p>12월 25일(금) – 29일(화) · 4박 5일</p>
     </div>
-
-    <section>
-      <h3>오사카성 천수각 <small>12/25 추천</small></h3>
-      <p class="meta">09:00–17:00 (입장 16:30까지) · 어른 600엔</p>
-      <span class="tag ok">25~27일 개관</span><span class="tag no">12/28~1/1 휴관</span>
-    </section>
-
-    <section>
-      <h3>난바 파크스 <small>12/27 추천</small></h3>
-      <p class="meta">난카이 난바역 바로 옆 · 옥상 정원과 쇼핑몰</p>
-      <p>사야마이케에서 돌아오는 난카이선 종점이라 같은 날 묶기 좋아요.</p>
-    </section>
-
-    <section>
-      <h3>구로몬 시장 <small>12/28 아침</small></h3>
-      <p class="meta">닛폰바시역 10번 출구 바로 · 가게마다 영업시간·휴무가 달라요</p>
-      <p>'오사카의 부엌'이라 불리는 580m 시장에 가게가 170곳쯤 있어요. 아침에 가서 해산물·과일을 먹고, 걸어서 신사이바시 쇼핑으로 넘어가면 돼요.</p>
-      <p><span class="tag">마구로야 쿠로긴 참치덮밥</span><span class="tag">다이와 과원 과일·롤케이크</span><span class="tag">와규 꼬치</span></p>
-      <p class="meta">다이와 과원은 일요일 휴무라 월요일이 맞아요.</p>
-    </section>
-
-    <section>
-      <h3>명품 쇼핑 · 성희 픽 <small>12/28 추천</small></h3>
-      <p class="meta">추천: 구로몬 시장에서 걸어서 신사이바시로</p>
-      <p><b>신사이바시 · 미도스지</b> — 미도스지 대로에 브랜드 단독 매장이 모여 있고, 다이마루 신사이바시 본점은 역과 지하로 바로 이어져요. 구로몬 시장에서 가까워요.</p>
-      <p><b>우메다 · 한큐 우메다 본점</b> — 고급 브랜드가 가장 많이 모인 백화점이에요. 찾는 브랜드가 신사이바시에 없으면 지하철로 10분이에요.</p>
-      <p><b>난바 · 다카시마야</b> — 난바역에 붙어 있어서 27일 난바 파크스 갈 때 같이 볼 수 있어요.</p>
-      <p><b>중고 명품</b> — 신사이바시에 중고 명품 매장이 많아요. 원하는 모델이 품절이면 둘러볼 만해요.</p>
-      <div class="alert"><b>2026년 11월부터 면세 방식이 바뀌었어요.</b> 매장에서는 세금 포함 가격으로 결제하고, 출국할 때 간사이공항 키오스크에서 여권으로 반출 확인을 받으면 소비세가 카드로 환급돼요. 산 물건은 꼭 들고 출국 심사를 받으세요.</div>
-      <p class="meta">한국 입국 시 면세 한도(1인 미화 800달러)를 넘으면 세관 신고 대상이에요. 성희 님 리스트를 받으면 브랜드별 매장을 여기에 적어 둘게요.</p>
-    </section>
-
-    <section>
-      <h3>고베 하루 <small>12/26 추천</small></h3>
-      <p class="meta">오사카(우메다)에서 한큐·JR로 약 30분</p>
-      <p>효고현립미술관(안도 다다오)과 고베규 점심을 중심으로 짰어요. 고베규 식당은 예약하는 게 좋아요.</p>
-    </section>
+  </header>
+  <div class="stats">
+    <div class="stat"><b id="st-places">0</b><span>가볼 곳</span></div>
+    <div class="stat"><b id="st-food">0</b><span>맛집</span></div>
+    <div class="stat"><b id="st-prep">0%</b><span>준비</span></div>
   </div>
 
-  <!-- 건축 -->
-  <div class="chapter" id="arch">
-    <h2>건축 · 안도 다다오</h2>
-    <p class="lead">오사카 근교의 안도 다다오 건물이에요. 연말·월요일 휴관과 예약 여부를 함께 표시했어요.</p>
+  <main>
+    <section class="page active" id="p-plan"></section>
+    <section class="page" id="p-tour"></section>
+    <section class="page" id="p-arch"></section>
+    <section class="page" id="p-food"></section>
+    <section class="page" id="p-snack"></section>
+    <section class="page" id="p-prep"></section>
+  </main>
 
-    <section>
-      <h3>사야마이케 박물관 <small>12/27 추천</small></h3>
-      <p class="meta">오사카사야마시 · 10:00–17:00 · 월요일 휴관</p>
-      <span class="tag ok">27일(일) 개관</span><span class="tag no">12/28~1/4 휴관</span>
-      <div class="alert">상설전시실이 천장 공사로 2026년 8월 말까지 닫힐 예정이었어요. 다시 열었는지 출발 전에 확인하세요. 물의 정원과 건물 외관은 공사 중에도 볼 수 있었어요.</div>
-    </section>
+  <div class="credits" id="credits"></div>
+</div>
 
-    <section>
-      <h3>효고현립미술관 (고베) <small>12/26 추천</small></h3>
-      <p class="meta">10:00–18:00 (입장 17:30까지) · 월요일 휴관</p>
-      <span class="tag ok">25~27일 개관</span><span class="tag no">12/28~1/4 휴관</span>
-      <p>지금 '전위란 무엇인가' 컬렉션전과 특집전을 하고 있어요.</p>
-    </section>
+<nav class="tabbar" role="tablist"><div class="in" id="tabs"></div></nav>
 
-    <section>
-      <h3>고도모 혼노모리 나카노시마 <small>선택</small></h3>
-      <p class="meta">어린이 책의 숲 · 9:30–17:00 · 90분 교대제 · 홈페이지 예약 필수</p>
-      <span class="tag no">월요일·연말 휴관</span>
-      <p>3층까지 벽 전체가 책장인 건물이에요. 25일 오전에 시간이 나면 예약하고 들르세요. 고베 산노미야에도 같은 건물(고도모 혼노모리 고베)이 있어요.</p>
-    </section>
-
-    <section>
-      <h3>빛의 교회 (이바라키) <small>이번엔 어려움</small></h3>
-      <p class="meta">13:30–16:00 · 정해진 견학일만 가능</p>
-      <span class="tag no">1개월 전 예약 필수</span>
-      <p>예약 없이는 들어갈 수 없고, 견학을 중단했다는 정보도 있어요. 이번 여행에서는 빼는 게 좋아요.</p>
-    </section>
-  </div>
-
-  <!-- 음식 -->
-  <div class="chapter" id="food">
-    <h2>음식</h2>
-    <p class="lead">도톤보리 오코노미야키, 회전초밥, 우나기동, 고베규.</p>
-
-    <section>
-      <h3>치보 (千房) 도톤보리빌딩점 · 오코노미야키 <small>12/25 저녁</small></h3>
-      <p class="meta">도톤보리 1-5-5 치보 도톤보리 빌딩 · 11:00–23:00 (주문 마감 22:00) · 연중무휴</p>
-      <span class="tag ok">영어 메뉴</span><span class="tag ok">200석</span>
-      <p>점심때 줄이 길어요. 저녁이나 오후에 가면 덜 기다려요. 1인 1,500엔 정도예요.</p>
-      <p><span class="tag">도톤보리야키</span><span class="tag">네기야키 믹스</span><span class="tag">돈페이야키</span></p>
-    </section>
-
-    <section>
-      <h3>미즈노 (美津の) · 오코노미야키 <small>대안</small></h3>
-      <p class="meta">도톤보리 1-4-15 · 11:00–22:00 (주문 마감 21:00) · 휴무 없음</p>
-      <p>1945년부터 이어 온 집으로 미쉐린 빕구르망에 올랐어요. 줄이 길어서 개점 직후가 좋아요. 야마이모야키가 유명해요.</p>
-    </section>
-
-    <section>
-      <h3>다이키스이산 (大起水産) · 회전초밥 <small>25 또는 27일 점심</small></h3>
-      <p class="meta">도톤보리점 · 도톤보리 1-7-24 · 11:00–15:00, 16:00–21:30 (주문 마감 21:00)</p>
-      <span class="tag no">월요일 휴무 → 28일 불가</span>
-      <p>수산 도매상이 운영하는 회전초밥이에요. 혼마구로(참다랑어)가 대표 메뉴예요. 1인 점심 1,500엔, 저녁 2,500엔 정도예요. 15~16시는 쉬는 시간이에요.</p>
-    </section>
-
-    <section>
-      <h3>우나기동 <small>12/27 저녁</small></h3>
-      <p><b>우나기 4대째 키쿠카와</b> · 요도야바시 게이트타워점</p>
-      <p class="meta">점심 11:00–15:00 · 저녁 17:00–22:00 · 90분제 · 웹 예약 권장</p>
-      <p>장어 도매상이 직영하는 곳이라 한 마리를 통째로 얹은 '잇폰 우나기'가 대표 메뉴예요.</p>
-      <p style="margin-top:12px"><b>우나기노 나카쇼</b> · 신사이바시</p>
-      <p class="meta">11:00–22:00 · 신사이바시역 도보 5분 · 한국어 응대 가능</p>
-      <p>난바 파크스에서 가까워서 27일 동선에 더 잘 맞아요.</p>
-    </section>
-
-    <section>
-      <h3>고베규 <small>12/26 점심</small></h3>
-      <p class="meta">산노미야·모토마치 일대 철판구이집</p>
-      <p>점심 코스가 저녁보다 훨씬 싸요. 연말이라 예약하는 게 좋아요. 원하는 가격대를 알려주시면 식당을 골라 둘게요.</p>
-    </section>
-  </div>
-
-  <!-- 간식 -->
-  <div class="chapter" id="snack">
-    <h2>간식</h2>
-    <p class="lead">먹어 본 건 체크해 두세요. 이 기기에 저장돼요.</p>
-
-    <section>
-      <h3>편의점 <small data-group></small></h3>
-      <ul class="check">
-        <li><label><input type="checkbox"><span>세븐일레븐 타마고 산도<em class="note">계란 샌드위치</em></span></label></li>
-        <li><label><input type="checkbox"><span>패밀리마트 파미치키<em class="note">계산대 옆 온장고 순살 치킨</em></span></label></li>
-        <li><label><input type="checkbox"><span>로손 카라아게군<em class="note">한입 가라아게, 맛이 여러 가지</em></span></label></li>
-        <li><label><input type="checkbox"><span>로손 프리미엄 롤케이크</span></label></li>
-        <li><label><input type="checkbox"><span>편의점 푸딩</span></label></li>
-        <li><label><input type="checkbox"><span>오니기리 (연어·명란마요)</span></label></li>
-        <li><label><input type="checkbox"><span>호로요이·하이볼 캔</span></label></li>
-        <li><label><input type="checkbox"><span>기념품용 과자 (킷캣 한정판 등)</span></label></li>
-      </ul>
-    </section>
-
-    <section>
-      <h3>도톤보리·난바 <small data-group></small></h3>
-      <ul class="check">
-        <li><label><input type="checkbox"><span>타코야키<em class="note">도톤보리 거리 곳곳, 서서 먹는 집이 많아요</em></span></label></li>
-        <li><label><input type="checkbox"><span>551 호라이 부타만<em class="note">난바 본점, 고기 찐빵</em></span></label></li>
-        <li><label><input type="checkbox"><span>리쿠로 오지상 치즈케이크<em class="note">난바 본점, 갓 구운 수플레 치즈케이크</em></span></label></li>
-        <li><label><input type="checkbox"><span>킨류 라멘<em class="note">용 간판, 24시간</em></span></label></li>
-        <li><label><input type="checkbox"><span>쿠시카츠<em class="note">소스는 한 번만 찍기</em></span></label></li>
-        <li><label><input type="checkbox"><span>글리코 간판 앞 사진</span></label></li>
-      </ul>
-    </section>
-  </div>
-
-  <!-- 준비물 -->
-  <div class="chapter" id="prep">
-    <h2>준비물</h2>
-    <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count">0 / 0</span></div>
-    <p class="lead" style="margin-top:8px">체크한 항목은 이 기기에 저장돼요.</p>
-
-    <section>
-      <h3>eSIM <small data-group></small></h3>
-      <ul class="check">
-        <li><label><input type="checkbox"><span>휴대폰 eSIM 지원·통신사 잠금 해제 확인<em class="note">자급제이거나 잠금이 풀려 있어야 해요</em></span></label></li>
-        <li><label><input type="checkbox"><span>5일 이상 쓸 수 있는 일본 eSIM 구매<em class="note">데이터 용량, 테더링 지원 여부 확인</em></span></label></li>
-        <li><label><input type="checkbox"><span>출국 전 와이파이에서 설치<em class="note">사용 기간이 언제부터 시작되는지는 상품마다 달라요</em></span></label></li>
-        <li><label><input type="checkbox"><span>QR 코드 캡처해서 따로 저장</span></label></li>
-        <li><label><input type="checkbox"><span>한국 유심은 그대로 두고 데이터 로밍만 끄기<em class="note">인증 문자를 받아야 해요</em></span></label></li>
-        <li><label><input type="checkbox"><span>도착 후 eSIM을 데이터 회선으로 지정, 데이터 로밍 켜기</span></label></li>
-      </ul>
-    </section>
-
-    <section>
-      <h3>여행자보험 <small data-group></small></h3>
-      <div class="alert">출국 전에 가입하세요. 출국한 뒤에는 보통 가입할 수 없어요.</div>
-      <ul class="check">
-        <li><label><input type="checkbox"><span>보험 가입<em class="note">12/25 출발 시각 – 12/29 귀국 시각을 모두 포함</em></span></label></li>
-        <li><label><input type="checkbox"><span>보장 항목 확인<em class="note">해외 의료비, 휴대품 도난·파손, 항공기·수하물 지연</em></span></label></li>
-        <li><label><input type="checkbox"><span>기존 실손보험·카드사 무료 보험과 겹치는지 확인</span></label></li>
-        <li><label><input type="checkbox"><span>보험증권·해외 긴급지원 번호를 휴대폰에 저장</span></label></li>
-      </ul>
-    </section>
-
-    <section>
-      <h3>엔화 수령 <small data-group></small></h3>
-      <div class="alert">12/25는 공휴일이라 일반 은행 지점이 쉬어요. 24일까지 받거나 공항에서 받으세요.</div>
-      <ul class="check">
-        <li><label><input type="checkbox"><span>환전 신청 (수령 장소·날짜 지정)</span></label></li>
-        <li><label><input type="checkbox"><span>공항 수령이면 출발 터미널의 지점과 운영 시간 확인</span></label></li>
-        <li><label><input type="checkbox"><span>수령할 때 여권 지참</span></label></li>
-        <li><label><input type="checkbox"><span>트래블카드 충전<em class="note">현금만 받는 곳도 있으니 현금도 조금 준비</em></span></label></li>
-      </ul>
-    </section>
-
-    <section>
-      <h3>예약 <small data-group></small></h3>
-      <ul class="check">
-        <li><label><input type="checkbox"><span>고베규 점심 예약 (12/26)</span></label></li>
-        <li><label><input type="checkbox"><span>우나기 키쿠카와 예약 (12/27)<em class="note">나카쇼로 가면 생략</em></span></label></li>
-        <li><label><input type="checkbox"><span>사야마이케 박물관 재개관 여부 확인</span></label></li>
-        <li><label><input type="checkbox"><span>고도모 혼노모리 나카노시마 예약 (가면)</span></label></li>
-        <li><label><input type="checkbox"><span>성희 님 쇼핑 리스트 받기</span></label></li>
-      </ul>
-    </section>
-
-    <section>
-      <h3>함께 챙길 것 <small data-group></small></h3>
-      <ul class="check">
-        <li><label><input type="checkbox"><span>Visit Japan Web 등록<em class="note">입국심사·세관 QR 미리 발급</em></span></label></li>
-        <li><label><input type="checkbox"><span>여권 유효기간 확인</span></label></li>
-        <li><label><input type="checkbox"><span>110V 어댑터 (돼지코)</span></label></li>
-        <li><label><input type="checkbox"><span>동전 지갑</span></label></li>
-        <li><label><input type="checkbox"><span>쇼핑 날 여권 지참, 출국 때 공항에서 면세 환급 확인<em class="note">2026년 11월부터 결제 후 출국 시 환급 방식</em></span></label></li>
-      </ul>
-    </section>
-
-    <footer><button class="reset" id="reset" type="button">체크 모두 지우기</button></footer>
-  </div>
-
-  <p class="src">휴관·영업 정보: <a href="https://www.pref.osaka.lg.jp/o180010/kyoikusomu/news/288-5.html">오사카부(사야마이케)</a> · <a href="https://www.museum.or.jp/museum/5368">오사카성 천수각</a> · <a href="https://web.pref.hyogo.lg.jp/bi01/202610collectionexhibition.html">효고현(미술관)</a> · <a href="https://co-trip.jp/spot/893499">고도모 혼노모리</a> · <a href="https://travel.sygic.com/en/poi/church-of-light-poi:22819">빛의 교회</a> · <a href="https://www.walkerplus.com/article/80675/image455047.html">미즈노</a> · <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html">면세 리펀드 방식</a> · <a href="https://www.mapple.net/article/4562/">구로몬 시장</a> · <a href="https://gurunavi.com/en/k001000/rst">치보</a> · <a href="https://gurunavi.com/en/kchn600/rst">다이키스이산</a> · <a href="https://restaurant.ikyu.com/155240/plan12859795">키쿠카와</a> · <a href="https://www.trvlogue.com/ja/osaka-shinsaibashi-nakasho-eel">나카쇼</a> (2026년 12월 21일 확인)</p>
-</main>
 <script>
-  // 챕터 탭
-  const tabs = [...document.querySelectorAll("nav button")];
-  function show(id) {
-    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.ch === id));
-    document.querySelectorAll(".chapter").forEach(c => c.classList.toggle("active", c.id === id));
-    try { history.replaceState(null, "", "#" + id); } catch (e) {}
-    window.scrollTo(0, 0);
-  }
-  tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.ch)));
-  const hash = location.hash.slice(1);
-  if (["tour", "arch", "food", "snack", "prep"].includes(hash)) show(hash);
+const W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+const IMG = {
+  castle:   [W+"1/1a/Osaka_Castle%2C_Main_Tower_%282850633888%29.jpg/960px-Osaka_Castle%2C_Main_Tower_%282850633888%29.jpg", "alisdair", "CC BY 2.0", "File:Osaka_Castle,_Main_Tower_(2850633888).jpg"],
+  namba:    [W+"c/c3/Namba_parks04s3872.jpg/960px-Namba_parks04s3872.jpg", "663highland", "CC BY 2.5", "File:Namba_parks04s3872.jpg"],
+  kuromon:  ["https://upload.wikimedia.org/wikipedia/commons/8/8b/%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4.jpg", "BJP039", "CC BY-SA 3.0", "File:黒門市場.jpg"],
+  midosuji: [W+"a/a6/Midosuji_Street_Lightup_2026_15.jpg/960px-Midosuji_Street_Lightup_2026_15.jpg", "Mr.ちゅらさん", "CC BY 4.0", "File:Midosuji_Street_Lightup_2026_15.jpg"],
+  kobeport: [W+"6/62/Kobe_Meriken_Park01bs3200.jpg/960px-Kobe_Meriken_Park01bs3200.jpg", "663highland", "CC BY 2.5", "File:Kobe_Meriken_Park01bs3200.jpg"],
+  sayama:   [W+"b/bb/%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AB%8B%E7%8B%AD%E5%B1%B1%E6%B1%A0%E5%8D%9A%E7%89%A9%E9%A4%A8IMG_6158.jpg/960px-%E5%A4%A7%E9%98%AA%E5%BA%9C%E7%AB%8B%E7%8B%AD%E5%B1%B1%E6%B1%A0%E5%8D%9A%E7%89%A9%E9%A4%A8IMG_6158.jpg", "Miyuki hirai", "CC BY-SA 4.0", "File:大阪府立狭山池博物館IMG_6158.jpg"],
+  hyogo:    [W+"8/80/Hyogo_Prefectural_Museum_of_Art_-_terrace_and_canopy.jpg/960px-Hyogo_Prefectural_Museum_of_Art_-_terrace_and_canopy.jpg", "Travis Zhang", "CC BY-SA 4.0", "File:Hyogo_Prefectural_Museum_of_Art_-_terrace_and_canopy.jpg"],
+  books:    [W+"5/58/Nakanoshima_Children%60s_Book_Forest.jpg/960px-Nakanoshima_Children%60s_Book_Forest.jpg", "KishujiRapid", "CC BY-SA 4.0", "File:Nakanoshima_Children`s_Book_Forest.jpg"],
+  light:    [W+"4/4b/Ibaraki_Kasugaoka_Church_light_cross.jpg/960px-Ibaraki_Kasugaoka_Church_light_cross.jpg", "Bergmann", "CC BY-SA 3.0", "File:Ibaraki_Kasugaoka_Church_light_cross.jpg"],
+  okonomi:  [W+"1/19/Okonomiyaki_-a_Japanese_savory_pancake_in_Osaka%2C_Japan.jpg/960px-Okonomiyaki_-a_Japanese_savory_pancake_in_Osaka%2C_Japan.jpg", "Joli Rumi", "CC BY-SA 4.0", "File:Okonomiyaki_-a_Japanese_savory_pancake_in_Osaka,_Japan.jpg"],
+  sushi:    [W+"d/d9/Kaiten_sushi_%282131921293%29.jpg/960px-Kaiten_sushi_%282131921293%29.jpg", "Benjamin Hollis", "CC BY 2.0", "File:Kaiten_sushi_(2131921293).jpg"],
+  unagi:    [W+"e/ef/Unaju_of_%22Obana%22%2C_Unagi_restaurant_in_Minamisenju_-_Dec_22%2C_2013.jpg/960px-Unaju_of_%22Obana%22%2C_Unagi_restaurant_in_Minamisenju_-_Dec_22%2C_2013.jpg", "City Foodsters", "CC BY 2.0", "File:Unaju_of_\"Obana\",_Unagi_restaurant_in_Minamisenju_-_Dec_22,_2013.jpg"],
+  beef:     [W+"8/88/Kobe_steak_preparation%2C_in_kobe%2C_01.jpg/960px-Kobe_steak_preparation%2C_in_kobe%2C_01.jpg", "sailko", "CC BY-SA 3.0", "File:Kobe_steak_preparation,_in_kobe,_01.jpg"],
+  takoyaki: [W+"7/7e/Honkeohtako%27s_takoyaki%2C_Osaka%3B_December_2013_%2802%29.jpg/960px-Honkeohtako%27s_takoyaki%2C_Osaka%3B_December_2013_%2802%29.jpg", "City Foodsters", "CC BY 2.0", "File:Honkeohtako's_takoyaki,_Osaka;_December_2013_(02).jpg"],
+  konbini:  [W+"0/04/Convenience_store_interior.jpg/960px-Convenience_store_interior.jpg", "Japanexperterna", "CC BY-SA 3.0", "File:Convenience_store_interior.jpg"],
+  dotonbori:[W+"4/47/Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg/960px-Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg", "Martin Falbisoner", "CC BY-SA 4.0", "File:Dotonbori,_Osaka,_at_night,_November_2016.jpg"]
+};
 
-  // 간식 체크
-  const SKEY = "osaka-2026-snack";
-  const sboxes = [...document.querySelectorAll("#snack input[type=checkbox]")];
-  let ssaved = [];
-  try { ssaved = JSON.parse(localStorage.getItem(SKEY) || "[]"); } catch (e) {}
-  sboxes.forEach((b, i) => { b.checked = !!ssaved[i]; b.addEventListener("change", supdate); });
-  function supdate() {
-    try { localStorage.setItem(SKEY, JSON.stringify(sboxes.map(b => b.checked))); } catch (e) {}
-    document.querySelectorAll("#snack section").forEach(s => {
-      const bs = [...s.querySelectorAll("input")];
-      s.querySelector("[data-group]").textContent = bs.filter(b => b.checked).length + "/" + bs.length;
-    });
-  }
-  supdate();
+/* 장소 데이터 */
+const P = {
+  castle: { cat:"tour", badge:"관광", name:"오사카성 천수각", jp:"大阪城天守閣", img:"castle", when:"12/25",
+    meta:[["clock","09:00–17:00 · 입장 16:30까지"],["yen","어른 600엔"]], q:"大阪城天守閣",
+    tags:[["ok","25~27일 개관"],["no","12/28~1/1 휴관"]], desc:"천수각 꼭대기 전망대에서 오사카 시내가 내려다보여요. 연말 휴관 전에 첫날 오후로 넣었어요." },
+  namba: { cat:"tour", badge:"관광", name:"난바 파크스", jp:"なんばパークス", img:"namba", when:"12/27",
+    meta:[["pin","난카이 난바역 바로 옆"]], q:"なんばパークス",
+    tags:[["","옥상 정원"],["","쇼핑몰"]], desc:"계단식 옥상 정원이 있는 쇼핑몰이에요. 사야마이케에서 돌아오는 난카이선 종점이라 같은 날 묶기 좋아요." },
+  kuromon: { cat:"tour", badge:"시장", name:"구로몬 시장", jp:"黒門市場", img:"kuromon", when:"12/28",
+    meta:[["pin","닛폰바시역 10번 출구 바로"],["clock","가게마다 영업시간·휴무가 달라요"]], q:"黒門市場",
+    tags:[["","참치덮밥"],["","과일·롤케이크"],["","와규 꼬치"]], desc:"'오사카의 부엌'이라 불리는 580m 시장에 가게가 170곳쯤 있어요. 아침에 먹고 걸어서 신사이바시로 넘어가요. 다이와 과원은 일요일 휴무라 월요일이 맞아요." },
+  shop: { cat:"tour", badge:"쇼핑", name:"명품 쇼핑 · 성희 픽", jp:"心斎橋・梅田", img:"midosuji", when:"12/28",
+    meta:[["pin","신사이바시 미도스지 · 다이마루 신사이바시 · 한큐 우메다 본점 · 난바 다카시마야"]], q:"大丸心斎橋店",
+    tags:[["","구로몬에서 도보"],["","우메다는 지하철 10분"]],
+    desc:"미도스지 대로에 브랜드 단독 매장이 모여 있고, 다이마루 신사이바시는 역과 지하로 이어져요. 찾는 브랜드가 없으면 한큐 우메다 본점으로 가세요.",
+    alert:"2026년 11월부터 면세가 환급 방식으로 바뀌었어요. 세금 포함 가격으로 결제하고, 출국 때 간사이공항 키오스크에서 여권으로 반출 확인을 받으면 카드로 환급돼요. 한국 입국 시 1인 면세 한도는 미화 800달러예요." },
+  kobe: { cat:"tour", badge:"근교", name:"고베 하루", jp:"神戸", img:"kobeport", when:"12/26",
+    meta:[["train","우메다에서 한큐·JR로 약 30분"]], q:"メリケンパーク",
+    tags:[["","효고현립미술관"],["","고베규 점심"],["","메리켄 파크"]], desc:"오전에 안도 다다오의 효고현립미술관, 점심에 고베규를 먹고 항구 쪽 메리켄 파크를 산책하는 코스예요." },
 
-  // 체크리스트
-  const KEY = "osaka-2026-checklist-v2";
-  const boxes = [...document.querySelectorAll("#prep input[type=checkbox]")];
+  sayama: { cat:"arch", badge:"안도 다다오", name:"사야마이케 박물관", jp:"狭山池博物館", img:"sayama", when:"12/27",
+    meta:[["clock","10:00–17:00 · 월요일 휴관"],["train","난카이 난바 → 오사카사야마시역"]], q:"大阪府立狭山池博物館",
+    tags:[["ok","27일(일) 개관"],["no","12/28~1/4 휴관"]],
+    desc:"폭포처럼 물이 떨어지는 물의 정원을 지나 들어가는 박물관이에요.",
+    alert:"상설전시실이 천장 공사로 2026년 8월 말까지 닫힐 예정이었어요. 다시 열었는지 출발 전에 확인하세요." },
+  hyogo: { cat:"arch", badge:"안도 다다오", name:"효고현립미술관", jp:"兵庫県立美術館", img:"hyogo", when:"12/26",
+    meta:[["clock","10:00–18:00 · 입장 17:30까지 · 월요일 휴관"],["pin","고베 이와야역 도보"]], q:"兵庫県立美術館",
+    tags:[["ok","25~27일 개관"],["no","12/28~1/4 휴관"]], desc:"원형 테라스와 나선 계단이 유명해요. 지금 컬렉션전 '전위란 무엇인가'를 하고 있어요." },
+  books: { cat:"arch", badge:"안도 다다오", name:"고도모 혼노모리 나카노시마", jp:"こども本の森 中之島", img:"books", when:"선택",
+    meta:[["clock","9:30–17:00 · 90분 교대제"],["ticket","홈페이지 예약 필수"]], q:"こども本の森 中之島",
+    tags:[["no","월요일·연말 휴관"]], desc:"3층까지 벽 전체가 책장인 건물이에요. 25일 오전에 시간이 나면 예약하고 들르세요." },
+  light: { cat:"arch", badge:"안도 다다오", name:"빛의 교회", jp:"茨木春日丘教会", img:"light", when:"이번엔 X",
+    meta:[["clock","13:30–16:00 · 정해진 견학일만"],["ticket","1개월 전 예약 필수"]], q:"茨木春日丘教会",
+    tags:[["no","예약 마감"]], desc:"벽의 십자 틈으로 빛이 들어오는 안도 다다오의 대표작이에요. 이번 여행에서는 예약이 어려워서 다음으로 미뤄요." },
+
+  chibo: { cat:"food", badge:"오코노미야키", name:"치보 도톤보리빌딩점", jp:"千房", img:"okonomi", when:"12/25 저녁",
+    meta:[["clock","11:00–23:00 · 주문 마감 22:00 · 연중무휴"],["yen","1인 1,500엔 정도"],["pin","도톤보리 1-5-5"]], q:"千房 道頓堀ビル店",
+    tags:[["","도톤보리야키"],["","네기야키"],["ok","영어 메뉴"]], desc:"점심때 줄이 길어요. 저녁이나 오후에 가면 덜 기다려요." },
+  mizuno: { cat:"food", badge:"오코노미야키", name:"미즈노", jp:"美津の", img:null, emoji:"🥞", when:"대안",
+    meta:[["clock","11:00–22:00 · 주문 마감 21:00"],["pin","도톤보리 1-4-15"]], q:"美津の 道頓堀",
+    tags:[["","야마이모야키"],["","미쉐린 빕구르망"]], desc:"1945년부터 이어 온 집이에요. 줄이 길어서 개점 직후가 좋아요." },
+  daiki: { cat:"food", badge:"회전초밥", name:"다이키스이산 도톤보리점", jp:"大起水産", img:"sushi", when:"25·27 점심",
+    meta:[["clock","11:00–15:00 · 16:00–21:30"],["yen","점심 1,500엔 · 저녁 2,500엔"],["pin","도톤보리 1-7-24"]], q:"大起水産回転寿司 道頓堀店",
+    tags:[["","혼마구로"],["no","월요일 휴무"]], desc:"수산 도매상이 운영하는 회전초밥이에요. 15~16시는 쉬는 시간이에요." },
+  kikukawa: { cat:"food", badge:"장어", name:"우나기 4대째 키쿠카와", jp:"うなぎ四代目菊川", img:"unagi", when:"12/27 저녁",
+    meta:[["clock","11:00–15:00 · 17:00–22:00 · 90분제"],["pin","요도야바시 게이트타워"],["ticket","웹 예약 권장"]], q:"うなぎ四代目菊川 淀屋橋",
+    tags:[["","잇폰 우나기"]], desc:"장어 도매상이 직영하는 곳이라 한 마리를 통째로 얹은 장어덮밥이 대표 메뉴예요." },
+  nakasho: { cat:"food", badge:"장어", name:"우나기노 나카쇼", jp:"うなぎの仲庄 心斎橋", img:null, emoji:"🍱", when:"대안",
+    meta:[["clock","11:00–22:00"],["pin","신사이바시역 도보 5분"]], q:"うなぎの仲庄 心斎橋",
+    tags:[["ok","한국어 응대"]], desc:"난바 파크스에서 가까워서 27일 동선에 더 잘 맞아요." },
+  beef: { cat:"food", badge:"고베규", name:"고베규 철판구이", jp:"神戸牛", img:"beef", when:"12/26 점심",
+    meta:[["pin","산노미야·모토마치 일대"]], q:"神戸牛 ステーキ 三宮",
+    tags:[["","점심 코스가 저렴"],["no","예약 필요"]], desc:"원하는 가격대를 알려주시면 식당을 골라 둘게요." }
+};
+
+/* 일정 */
+const DAYS = [
+  { d:"25", w:"금", title:"도착 · 오사카성 · 도톤보리", stops:["daiki","castle","chibo"], note:"도착 시간에 따라 다이키스이산 점심은 27일로 옮겨도 돼요." },
+  { d:"26", w:"토", title:"고베 하루", stops:["hyogo","beef","kobe"], note:"미술관이 월요일·12/28부터 휴관이라 토요일로 잡았어요." },
+  { d:"27", w:"일", title:"안도 다다오 · 난바", stops:["sayama","namba","kikukawa"], note:"난카이 난바역에서 출발·복귀해요. 장어는 나카쇼로 바꾸면 이동이 더 짧아요." },
+  { d:"28", w:"월", title:"시장 · 쇼핑", stops:["kuromon","shop"], note:"미술관·박물관 대부분이 쉬는 날이라 시장과 쇼핑에 배정했어요." },
+  { d:"29", w:"화", title:"귀국", stops:[], note:"출국 전 간사이공항 키오스크에서 면세 환급 확인을 꼭 받으세요." }
+];
+
+/* 체크리스트 */
+const PREP = [
+  { ic:"📶", t:"eSIM", items:[["휴대폰 eSIM 지원·통신사 잠금 해제 확인","자급제이거나 잠금이 풀려 있어야 해요"],["5일 이상 쓸 수 있는 일본 eSIM 구매","데이터 용량, 테더링 지원 여부 확인"],["출국 전 와이파이에서 설치","사용 기간이 언제부터 시작되는지는 상품마다 달라요"],["QR 코드 캡처해서 따로 저장"],["한국 유심은 그대로 두고 데이터 로밍만 끄기","인증 문자를 받아야 해요"],["도착 후 eSIM을 데이터 회선으로 지정, 데이터 로밍 켜기"]] },
+  { ic:"🛡️", t:"여행자보험", alert:"출국 전에 가입하세요. 출국한 뒤에는 보통 가입할 수 없어요.", items:[["보험 가입","12/25 출발 시각 – 12/29 귀국 시각을 모두 포함"],["보장 항목 확인","해외 의료비, 휴대품 도난·파손, 항공기·수하물 지연"],["기존 실손보험·카드사 무료 보험과 겹치는지 확인"],["보험증권·해외 긴급지원 번호를 휴대폰에 저장"]] },
+  { ic:"💴", t:"엔화 수령", alert:"12/25는 공휴일이라 일반 은행 지점이 쉬어요. 24일까지 받거나 공항에서 받으세요.", items:[["환전 신청 (수령 장소·날짜 지정)"],["공항 수령이면 출발 터미널의 지점과 운영 시간 확인"],["수령할 때 여권 지참"],["트래블카드 충전","현금만 받는 곳도 있으니 현금도 조금 준비"]] },
+  { ic:"📅", t:"예약", items:[["고베규 점심 예약 (12/26)"],["우나기 키쿠카와 예약 (12/27)","나카쇼로 가면 생략"],["사야마이케 박물관 재개관 여부 확인"],["고도모 혼노모리 나카노시마 예약 (가면)"],["성희 님 쇼핑 리스트 받기"]] },
+  { ic:"🎒", t:"함께 챙길 것", items:[["Visit Japan Web 등록","입국심사·세관 QR 미리 발급"],["여권 유효기간 확인"],["110V 어댑터 (돼지코)"],["동전 지갑"],["쇼핑 날 여권 지참, 출국 때 공항에서 면세 환급 확인","2026년 11월부터 결제 후 출국 시 환급 방식"]] }
+];
+const SNACK = [
+  { ic:"🏪", t:"편의점", img:"konbini", items:[["세븐일레븐 타마고 산도","계란 샌드위치"],["패밀리마트 파미치키","계산대 옆 온장고 순살 치킨"],["로손 카라아게군","한입 가라아게, 맛이 여러 가지"],["로손 프리미엄 롤케이크"],["편의점 푸딩"],["오니기리 (연어·명란마요)"],["호로요이·하이볼 캔"],["기념품용 과자 (킷캣 한정판 등)"]] },
+  { ic:"🐙", t:"도톤보리·난바", img:"takoyaki", items:[["타코야키","도톤보리 거리 곳곳, 서서 먹는 집이 많아요"],["551 호라이 부타만","난바 본점, 고기 찐빵"],["리쿠로 오지상 치즈케이크","난바 본점, 갓 구운 수플레 치즈케이크"],["킨류 라멘","용 간판, 24시간"],["쿠시카츠","소스는 한 번만 찍기"],["글리코 간판 앞 사진"]] }
+];
+
+/* 아이콘 */
+const I = {
+  clock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  yen:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l6 8 6-8M12 12v8M8 13h8M8 17h8"/></svg>',
+  train:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/></svg>',
+  ticket:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg>',
+  map:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>'
+};
+const TABS = [
+  ["plan","일정",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],
+  ["tour","관광",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V11l6-5 6 5v9M10 20v-5h4v5"/></svg>'],
+  ["arch","건축",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h8"/></svg>'],
+  ["food","맛집",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 21V3c-2 0-3 3-3 7h3"/></svg>'],
+  ["snack","간식",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>'],
+  ["prep","준비",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>']
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const imgTag = (k, alt) => `<img src="${IMG[k][0]}" alt="${esc(alt)}" loading="lazy">`;
+
+function card(id) {
+  const p = P[id];
+  const top = p.img
+    ? `<div class="img">${imgTag(p.img, p.name)}<span class="badge">${p.badge}</span><span class="when">${p.when}</span><span class="credit">© ${esc(IMG[p.img][1])}</span></div>`
+    : `<div class="img" style="display:grid;place-items:center;font-size:64px;aspect-ratio:16/7">${p.emoji}<span class="badge">${p.badge}</span><span class="when">${p.when}</span></div>`;
+  return `<article class="card" id="c-${id}">${top}<div class="body">
+    <h3>${p.name}<span class="jp">${p.jp}</span></h3>
+    <div class="meta">${p.meta.map(([i,t]) => `<div>${I[i]}<span>${t}</span></div>`).join("")}</div>
+    <div class="tags">${p.tags.map(([c,t]) => `<span class="tag ${c}">${t}</span>`).join("")}</div>
+    <p>${p.desc}</p>${p.alert ? `<div class="alert">${p.alert}</div>` : ""}
+    <div class="actions"><a class="btn pri" href="${mapUrl(p.q)}" target="_blank" rel="noopener">${I.map} 지도에서 보기</a></div>
+  </div></article>`;
+}
+function cards(cat, title, lead) {
+  const ids = Object.keys(P).filter(k => P[k].cat === cat);
+  return `<div class="ph"><h2>${title}</h2><span>${ids.length}곳</span></div><p class="lead">${lead}</p>` + ids.map(card).join("");
+}
+
+/* 일정 페이지 */
+let curDay = 0;
+function renderPlan() {
+  const day = DAYS[curDay];
+  document.getElementById("p-plan").innerHTML = `
+    <div class="ph"><h2>여행 일정</h2><span>4박 5일</span></div>
+    <div class="dayrow" role="tablist">${DAYS.map((d,i) => `<button class="daychip" role="tab" aria-selected="${i===curDay}" data-i="${i}"><small>DAY ${i+1} · ${d.w}</small><b>12/${d.d}</b></button>`).join("")}</div>
+    <div class="ph" style="margin-top:10px"><h2 style="font-size:18px">${day.title}</h2></div>
+    ${day.note ? `<div class="daynote">${day.note}</div>` : ""}
+    <ol class="tl">${day.stops.map((id,i) => { const p = P[id]; return `<li><span class="dot">${i+1}</span>
+      <div class="stop" data-go="${id}">${p.img ? imgTag(p.img, p.name) : `<div class="ph-ic">${p.emoji}</div>`}<div><b>${p.name}</b><span>${p.badge} · ${p.meta[0][1].split(" · ")[0]}</span></div></div></li>`; }).join("")}</ol>
+    ${day.stops.length ? "" : `<div class="card"><div class="img">${imgTag("dotonbori","도톤보리")}<span class="credit">© ${IMG.dotonbori[1]}</span></div><div class="body"><h3>또 와요, 오사카</h3><p>항공편 시간이 정해지면 마지막 날 일정을 채워 둘게요.</p></div></div>`}`;
+  document.querySelectorAll(".daychip").forEach(b => b.onclick = () => { curDay = +b.dataset.i; renderPlan(); });
+  document.querySelectorAll("[data-go]").forEach(s => s.onclick = () => goCard(s.dataset.go));
+}
+function goCard(id) {
+  show(P[id].cat);
+  const el = document.getElementById("c-" + id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200);
+}
+
+/* 체크리스트 */
+function checklist(groups, key, pageId, title, lead, withRing) {
   let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
-  boxes.forEach((b, i) => { b.checked = !!saved[i]; b.addEventListener("change", update); });
-  function update() {
-    const state = boxes.map(b => b.checked);
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-    const done = state.filter(Boolean).length;
-    document.getElementById("count").textContent = done + " / " + boxes.length;
-    document.getElementById("bar").style.width = (done / boxes.length * 100) + "%";
-    document.querySelectorAll("#prep section").forEach(s => {
-      const bs = [...s.querySelectorAll("input")];
-      s.querySelector("[data-group]").textContent = bs.filter(b => b.checked).length + "/" + bs.length;
-    });
-  }
-  document.getElementById("reset").addEventListener("click", () => {
-    if (confirm("체크한 항목을 모두 지울까요?")) { boxes.forEach(b => b.checked = false); update(); }
-  });
+  try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+  let n = 0;
+  const html = groups.map(g => {
+    const lis = g.items.map(([t, note]) => { const i = n++; return `<li><label class="ck"><input type="checkbox" data-k="${key}" data-i="${i}" ${saved[i] ? "checked" : ""}><span>${t}${note ? `<em>${note}</em>` : ""}</span></label></li>`; }).join("");
+    return `<div class="group">${g.img ? `<img class="banner" src="${IMG[g.img][0]}" alt="${g.t}" loading="lazy">` : ""}<div class="gh"><span class="ic">${g.ic}</span><b>${g.t}</b><small data-g></small></div>${g.alert ? `<div class="alert" style="margin:0 0 6px">${g.alert}</div>` : ""}<ul class="items">${lis}</ul></div>`;
+  }).join("");
+  document.getElementById(pageId).innerHTML = `<div class="ph"><h2>${title}</h2><span>${n}개</span></div><p class="lead">${lead}</p>` +
+    (withRing ? `<div class="ring"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="ringc" cx="28" cy="28" r="24" fill="none" stroke="var(--brand)" stroke-width="6" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 28 28)" style="transition:stroke-dashoffset .4s"/></svg><div><b id="ringt">0 / ${n} 완료</b><span>출발 전까지 다 체크해 보세요</span></div></div>` : "") +
+    html + `<button class="reset" data-reset="${key}">체크 모두 지우기</button>`;
+  const page = document.getElementById(pageId);
+  const update = () => {
+    const boxes = [...page.querySelectorAll("input[type=checkbox]")];
+    const st = boxes.map(b => b.checked);
+    try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {}
+    page.querySelectorAll(".group").forEach(g => { const bs = [...g.querySelectorAll("input")]; g.querySelector("[data-g]").textContent = bs.filter(b => b.checked).length + "/" + bs.length; });
+    if (withRing) {
+      const done = st.filter(Boolean).length;
+      page.querySelector("#ringc").style.strokeDashoffset = 150.8 * (1 - done / st.length);
+      page.querySelector("#ringt").textContent = `${done} / ${st.length} 완료`;
+      document.getElementById("st-prep").textContent = Math.round(done / st.length * 100) + "%";
+    }
+  };
+  page.addEventListener("change", update);
+  page.querySelector("[data-reset]").onclick = () => { if (confirm("체크한 항목을 모두 지울까요?")) { page.querySelectorAll("input").forEach(b => b.checked = false); update(); } };
   update();
+}
 
-  // D-day (KST)
-  const start = new Date("2026-12-25T00:00:00+09:00");
-  const end = new Date("2026-12-30T00:00:00+09:00");
-  const now = new Date();
-  const cd = document.getElementById("countdown");
-  if (now < start) cd.textContent = "D-" + Math.ceil((start - now) / 86400000);
-  else if (now < end) cd.textContent = "여행 중";
-  else cd.textContent = "다녀왔어요";
+/* 탭 */
+function show(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "p-" + id));
+  document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === id));
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  window.scrollTo({ top: document.querySelector(".stats").offsetTop - 12 });
+}
+document.getElementById("tabs").innerHTML = TABS.map(([id, label, svg]) => `<button role="tab" data-t="${id}" aria-selected="${id==="plan"}">${svg}<span>${label}</span></button>`).join("");
+document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => show(b.dataset.t));
+
+renderPlan();
+document.getElementById("p-tour").innerHTML = cards("tour", "관광", "오사카성·미술관은 12/28부터 연말 휴관이라 문 여는 곳을 25~27일에 몰았어요.");
+document.getElementById("p-arch").innerHTML = cards("arch", "건축 · 안도 다다오", "연말·월요일 휴관과 예약 여부를 함께 표시했어요.");
+document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보리 오코노미야키, 회전초밥, 장어덮밥, 고베규.");
+checklist(SNACK, "osaka-2026-snack", "p-snack", "간식", "먹어 본 건 체크해 두세요. 이 기기에 저장돼요.", false);
+checklist(PREP, "osaka-2026-checklist-v2", "p-prep", "준비물", "체크한 항목은 이 기기에 저장돼요.", true);
+
+document.getElementById("st-places").textContent = Object.values(P).filter(p => p.cat !== "food").length;
+document.getElementById("st-food").textContent = Object.values(P).filter(p => p.cat === "food").length;
+
+const start = new Date("2026-12-25T00:00:00+09:00"), end = new Date("2026-12-30T00:00:00+09:00"), now = new Date();
+document.getElementById("dday").textContent = now < start ? "D-" + Math.ceil((start - now) / 86400000) : now < end ? "여행 중" : "다녀왔어요";
+
+const h = location.hash.slice(1);
+if (TABS.some(t => t[0] === h)) show(h);
+
+/* 출처 */
+document.getElementById("credits").innerHTML =
+  "사진: 위키미디어 공용 — " + Object.values(IMG).map(([, a, l, f]) => `<a href="https://commons.wikimedia.org/wiki/${encodeURIComponent(f)}" target="_blank" rel="noopener">${esc(a)}</a> (${l})`).join(", ") +
+  '<br>휴관·영업 정보: 오사카부, 효고현, 각 시설 안내 및 음식점 정보 사이트 (2026년 12월 21일 확인). 면세: <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">관광청</a>';
 </script>
 </body>
 </html>
