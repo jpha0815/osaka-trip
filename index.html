@@ -96,6 +96,13 @@
   .saved { justify-content: flex-start !important; gap: 12px !important; }
   .svtx { flex: 1; min-width: 0; }
   .svtx .sday { display: inline-block; margin-top: 4px; max-width: none; text-align: left; }
+  /* 날짜 버튼: 폰에서도 5일이 한 줄에 다 보이게 */
+  @media (max-width: 899px) {
+    .dayrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; overflow: visible; }
+    .daychip { min-width: 0; padding: 9px 4px; text-align: center; }
+    .daychip small { font-size: 10px; }
+    .daychip b { font-size: 14px; }
+  }
   .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
 
   /* place cards */
