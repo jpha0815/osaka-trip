@@ -87,6 +87,7 @@
   .saved b { font-size: 15px; } .saved i { font-style: normal; color: var(--faint); font-size: 12px; }
   .saved em { display: block; font-style: normal; color: var(--sub); font-size: 12.5px; }
   .sday { flex: none; font-size: 11.5px; font-weight: 700; color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent); padding: 4px 8px; border-radius: 8px; text-align: right; max-width: 120px; }
+  .card.trend .fit { margin-top: 10px; font-size: 13px; background: var(--chip); border-radius: 10px; padding: 8px 10px; }
   .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
 
   /* place cards */
@@ -142,7 +143,7 @@
 
   /* tab bar */
   .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-  .tabbar .in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
+  .tabbar .in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(7, 1fr); }
   .tabbar button { border: 0; background: none; color: var(--faint); font: inherit; font-size: 10.5px; font-weight: 700; padding: 9px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
   .tabbar button[aria-selected=true] { color: var(--brand); }
   .tabbar svg { width: 23px; height: 23px; }
@@ -211,6 +212,7 @@
     <section class="page" id="p-food"></section>
     <section class="page" id="p-snack"></section>
     <section class="page" id="p-prep"></section>
+    <section class="page" id="p-trend"></section>
   </main>
 
   <div class="credits" id="credits"></div>
@@ -418,7 +420,9 @@ const PREP = [
   { ic:"🎒", t:"함께 챙길 것", items:[["Visit Japan Web 등록","입국심사·세관 QR 미리 발급"],["여권 유효기간 확인"],["110V 어댑터 (돼지코)"],["동전 지갑"],["쇼핑 날 여권 지참, 출국 때 공항에서 면세 환급 확인","2026년 11월부터 결제 후 출국 시 환급 방식"]] }
 ];
 const SNACK = [
-  { ic:"🏪", t:"편의점", img:"konbini", items:[["세븐일레븐 타마고 산도","계란 샌드위치"],["패밀리마트 파미치키","계산대 옆 온장고 순살 치킨"],["로손 카라아게군","한입 가라아게, 맛이 여러 가지"],["로손 프리미엄 롤케이크"],["편의점 푸딩"],["오니기리 (연어·명란마요)"],["호로요이·하이볼 캔"],["기념품용 과자 (킷캣 한정판 등)"]] },
+  { ic:"🏪", t:"편의점 · 먹거리", img:"konbini", items:[["세븐일레븐 타마고 산도","계란 샌드위치"],["패밀리마트 파미치키","계산대 옆 온장고 순살 치킨"],["로손 카라아게군","한입 가라아게, 맛이 여러 가지"],["오니기리 (연어·명란마요)"],["겨울 한정 오뎅","계산대 옆 오뎅 냄비, 무·계란·곤약"],["호빵 (니쿠만·피자만)","겨울에만 계산대 옆 찜기에"],["로손 우치카페 디저트","바스치(바스크 치즈케이크)·모치 롤케이크"],["세븐일레븐 계절 디저트","말차·밤 같은 겨울 한정"],["편의점 푸딩"],["호로요이·하이볼 캔"]] },
+  { ic:"🍦", t:"편의점 · 아이스크림", alert:"일본 편의점 아이스크림은 계절·편의점 한정이 자주 바뀌어요. 냉동고에서 '限定(한정)' 표시를 찾아보세요.", items:[["하겐다즈 일본 한정 맛","말차·바닐라 크런치 같은 일본 한정·계절 한정"],["모리나가 초코 모나카 점보","바삭한 모나카 안에 아이스크림·초콜릿 판"],["파름 (PARM)","초콜릿 코팅 바 아이스크림"],["유키미다이후쿠","찹쌀떡 안 아이스크림, 겨울이 제철"],["피노 (pino)","한입 초콜릿 아이스크림 6개입"],["가리가리군","소다맛 빙과, 일본 국민 아이스바"],["세븐 프리미엄 아이스","세븐일레븐 자체 브랜드"],["편의점 소프트크림·파르페 컵","로손·세븐 냉동 디저트 코너"]] },
+
   { ic:"🐙", t:"도톤보리·난바", img:"takoyaki", items:[["타코야키","도톤보리 거리 곳곳, 서서 먹는 집이 많아요"],["551 호라이 부타만","난바 본점, 고기 찐빵"],["리쿠로 오지상 치즈케이크","난바 본점, 갓 구운 수플레 치즈케이크"],["킨류 라멘","용 간판, 24시간"],["쿠시카츠","소스는 한 번만 찍기"],["글리코 간판 앞 사진"]] },
   { ic:"🎁", t:"기념품 · 편의점", alert:"편의점 기념품은 마지막 날 전날(28일) 밤에 숙소 앞 편의점에서 한 번에 사면 편해요.", items:[["킷캣 일본 한정 맛","말차·호지차 등 계절·지역 한정"],["자가리코·자가비","감자 스낵, 가볍고 부피 작아 선물용"],["일본 한정 컵라면","닛신 컵누들 한정 맛 · 고기 건더기 든 건 한국 반입 주의"],["메이지·로이스 초콜릿","편의점·역 매점에서"],["후리카케·다시 팩","밥에 뿌리는 양념, 가벼운 선물"],["곤약 젤리","들고 다니며 먹기 좋은 간식"],["편의점 자체 브랜드 과자","세븐·로손·패밀리마트 PB 상품"]] },
   { ic:"🛍️", t:"기념품 · 돈키호테", alert:"숙소에서 가까운 도톤보리점(관람차 있는 건물)이 밤늦게까지 열어요. 2026년 11월부터 면세는 출국 때 공항에서 환급받는 방식이니 영수증과 물건을 챙기세요.", items:[["오타이산 위장약","한국인이 제일 많이 사는 소화제"],["로이히 츠보코 동전 파스","어깨·허리에 붙이는 작은 파스"],["휴족시간","다리 피로 시트, 여행 중에 바로 써도 좋아요"],["메구리즘 온열 안대","따뜻해지는 일회용 안대"],["로토 안약","종류가 많아 용도 보고 고르기"],["센카 퍼펙트휩 클렌징폼"],["캐릭터 굿즈·과자 대용량 팩","선물 나눠주기용"],["면세 영수증 보관","출국 때 공항 키오스크에서 환급"]] },
@@ -439,7 +443,8 @@ const TABS = [
   ["tour","관광",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V11l6-5 6 5v9M10 20v-5h4v5"/></svg>'],
   ["arch","건축",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h8"/></svg>'],
   ["food","맛집",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 21V3c-2 0-3 3-3 7h3"/></svg>'],
-  ["snack","간식·쇼핑",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>'],
+  ["snack","쇼핑",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>'],
+  ["trend","트렌드",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>'],
   ["prep","준비",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>']
 ];
 
@@ -490,6 +495,46 @@ function savedBlock() {
   <p class="lead">'가고 싶은 장소' 목록에서 오사카에 있는 곳만 골랐어요. 이미 위에 있는 구로몬 시장·난바 파크스·다이키스이산은 뺐어요.</p>
   <div class="groups">${SAVED.map(g => `<div class="group"><div class="gh"><span class="ic">${g.g==="식사"?"🍜":g.g==="구경"?"🖼️":"🍰"}</span><b>${g.g}</b><small>${g.items.length}곳</small></div>
     <ul class="items">${g.items.map(([n,jp,where,day,q]) => `<li><a class="saved" href="${mapUrl(q)}" target="_blank" rel="noopener"><span><b>${n}</b>${jp?` <i>${jp}</i>`:""}<em>${where}</em></span><span class="sday">${day}</span></a></li>`).join("")}</ul></div>`).join("")}</div>`;
+}
+
+
+/* 트렌드 제안 (일정에 반영하지 않은 아이디어 모음) */
+const TRENDS = [
+  { k:"간다", items:[
+    ["가쓰오지 · 승리 달마 절","미노시 · 우메다에서 전철+버스 약 1시간","외국인 리뷰 기준 오사카 인기 관광지 5위까지 올라온 산속 절. 경내 곳곳에 쌓인 빨간 달마와 달마 오미쿠지가 SNS 단골.","8:00~17:00 · 500엔 · 반나절 필요","勝尾寺"],
+    ["톤보리 리버워크에서 글리코 사진","도톤보리 · 숙소 도보 7분","에비스바시 다리 위 대신 운하 아래 산책로에서 찍어 사람 없는 글리코 사진을 건지는 게 요즘 방식.","언제든 · 무료 · 25일 저녁 산책에 바로 가능","とんぼりリバーウォーク"],
+    ["OSAKA 빛의 르네상스 · 나카노시마","나카노시마 · 요도야바시역","중앙공회당 프로젝션 매핑(17:30~21:30)은 12/25까지. 케야키 가로수 일루미네이션 거리는 12/31까지 17~25시.","25일 밤이면 매핑까지, 27일 밤 산책 때는 일루미네이션만","大阪市中央公会堂"],
+    ["미도스지 일루미네이션","우메다~난바 미도스지 대로","미도스지 4km 가로수에 불이 들어오는 겨울 행사. 12/31까지 17시~25시.","28일 신사이바시 쇼핑 후 저녁에 자연스럽게 보게 됨","御堂筋イルミネーション"],
+    ["그랑 그린 오사카 · 우메키타 공원","오사카역 북쪽 · 우메다 스카이 옆","2024년에 문 연 도심 공원·복합시설. 잔디밭과 카페, 해질녘 산책 코스로 인기.","28일 우메다 스카이 가는 길에 30분","グラングリーン大阪"],
+    ["하루카스 300 야경","덴노지 · 미도스지선 약 10분","일본 최고층 빌딩 전망대. 밤 풍경을 첫손에 꼽는 곳.","우메다 스카이와 겹치니 둘 중 하나","あべのハルカス300"],
+    ["츠텐카쿠 타워 슬라이더 · 신세카이","신세카이 · 숙소에서 지하철 2정거장","츠텐카쿠 60m 높이에서 10초 만에 내려오는 미끄럼틀. 레트로 거리와 쿠시카츠까지 한 번에.","저녁 후 1~2시간 코스로 가능","通天閣"],
+    ["텐시바 크리스마스 마켓","덴노지 공원","소시지·스튜·디저트를 파는 크리스마스 마켓. 12/25까지.","25일 저녁에만 가능","てんしば"],
+    ["츠루하시 코리아타운 · 야키니쿠 골목","츠루하시역 앞","오사카 야키니쿠의 성지로 꼽히는 골목과 코리아타운 시장.","저녁 한 끼로 대체 가능","鶴橋商店街"]
+  ]},
+  { k:"먹는다", items:[
+    ["모토 커피 · 기타하마","강변 테라스 · 나카노시마 뷰","나카노시마 강이 보이는 테라스 카페. 커스터드 푸딩이 유명하고 자리가 적어 오전이 좋아요.","27일 나카노시마 미술관 전후로 가까워요","MOTO COFFEE 北浜"],
+    ["준킷사 아메리칸","난바 · 숙소 근처","타베로그 킷사텐 백명점에 뽑힌 레트로 찻집. 팬케이크·샌드위치.","아침&점심 후보로 딱","純喫茶アメリカン"],
+    ["릴로 커피 로스터스","니시신사이바시 · 요쓰바시역 1분","원두를 골라 마시는 스페셜티 로스터리. 11~23시.","28일 신사이바시 쇼핑 중 휴식","LiLo Coffee Roasters"],
+    ["콘래드 오사카 40 스카이 바","나카노시마 · 콘래드 40층","통창 야경 칵테일. 창가석은 예약, 스마트 캐주얼.","27일 저녁 후 야경 코스 대안","コンラッド大阪 40 SKY BAR"],
+    ["시나모롤 카페","우메다 HEP FIVE","캐릭터 모양 카레·오므라이스. 기다리는 동안 HEP FIVE 구경.","28일 우메다에서 디저트 타임","HEP FIVE"]
+  ]},
+  { k:"한다", items:[
+    ["카카오페이·트래블카드로 결제","—","현지에서 국내 간편결제를 쓰면 즉시 할인되는 경우가 많아요.","출발 전 앱에서 일본 결제 혜택 확인","" ],
+    ["무사고 환급형 여행자보험","—","사고 없이 돌아오면 보험료 일부를 돌려주는 상품이 인기.","준비물 탭 보험 항목과 같이 비교","" ],
+    ["돈키호테·드럭스토어 '박스째' 쇼핑","—","소화제·동전 파스는 박스로, 한정판 과자는 선물용으로.","간식·쇼핑 탭 리스트 참고","" ]
+  ]}
+];
+function trendPage() {
+  const ic = { "간다":"📍", "먹는다":"🍽️", "한다":"✨" };
+  return `<div class="ph"><h2>요즘 한국인은</h2><span>제안</span></div>
+  <p class="lead">최근 1~2년 사이 한국인 여행자들 사이에서 뜬 곳·먹는 것·하는 것이에요. 일정에는 안 넣었어요. 보고 바꾸고 싶은 게 있으면 말해 주세요.</p>
+  ${TRENDS.map(g => `<div class="ph" style="margin-top:22px"><h2 style="font-size:19px">${ic[g.k]} 이건 꼭 ${g.k === "간다" ? "가더라" : g.k === "먹는다" ? "먹더라" : "하더라"}</h2><span>${g.items.length}개</span></div>
+    <div class="grid">${g.items.map(([n, where, why, fit, q]) => `<article class="card trend"><div class="body">
+      <span class="tag">${g.k}</span><h3 style="margin-top:8px">${n}</h3>
+      ${where !== "—" ? `<div class="meta"><div>${I.pin}<span>${where}</span></div></div>` : ""}
+      <p>${why}</p><div class="fit">💡 ${fit}</div>
+      ${q ? `<div class="actions"><a class="btn sec" href="${mapUrl(q)}" target="_blank" rel="noopener">${I.map} 지도</a></div>` : ""}
+    </div></article>`).join("")}</div>`).join("")}`;
 }
 
 /* 일정 페이지 */
@@ -577,6 +622,7 @@ const start = new Date("2026-12-25T00:00:00+09:00"), end = new Date("2026-12-30T
 document.getElementById("dday").textContent = now < start ? "D-" + Math.ceil((start - now) / 86400000) : now < end ? "여행 중" : "다녀왔어요";
 
 const h = location.hash.slice(1);
+document.getElementById("p-trend").innerHTML = trendPage();
 if (TABS.some(t => t[0] === h)) show(h);
 
 /* 출처 */
