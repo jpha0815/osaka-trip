@@ -419,7 +419,10 @@ const PREP = [
 ];
 const SNACK = [
   { ic:"🏪", t:"편의점", img:"konbini", items:[["세븐일레븐 타마고 산도","계란 샌드위치"],["패밀리마트 파미치키","계산대 옆 온장고 순살 치킨"],["로손 카라아게군","한입 가라아게, 맛이 여러 가지"],["로손 프리미엄 롤케이크"],["편의점 푸딩"],["오니기리 (연어·명란마요)"],["호로요이·하이볼 캔"],["기념품용 과자 (킷캣 한정판 등)"]] },
-  { ic:"🐙", t:"도톤보리·난바", img:"takoyaki", items:[["타코야키","도톤보리 거리 곳곳, 서서 먹는 집이 많아요"],["551 호라이 부타만","난바 본점, 고기 찐빵"],["리쿠로 오지상 치즈케이크","난바 본점, 갓 구운 수플레 치즈케이크"],["킨류 라멘","용 간판, 24시간"],["쿠시카츠","소스는 한 번만 찍기"],["글리코 간판 앞 사진"]] }
+  { ic:"🐙", t:"도톤보리·난바", img:"takoyaki", items:[["타코야키","도톤보리 거리 곳곳, 서서 먹는 집이 많아요"],["551 호라이 부타만","난바 본점, 고기 찐빵"],["리쿠로 오지상 치즈케이크","난바 본점, 갓 구운 수플레 치즈케이크"],["킨류 라멘","용 간판, 24시간"],["쿠시카츠","소스는 한 번만 찍기"],["글리코 간판 앞 사진"]] },
+  { ic:"🎁", t:"기념품 · 편의점", alert:"편의점 기념품은 마지막 날 전날(28일) 밤에 숙소 앞 편의점에서 한 번에 사면 편해요.", items:[["킷캣 일본 한정 맛","말차·호지차 등 계절·지역 한정"],["자가리코·자가비","감자 스낵, 가볍고 부피 작아 선물용"],["일본 한정 컵라면","닛신 컵누들 한정 맛 · 고기 건더기 든 건 한국 반입 주의"],["메이지·로이스 초콜릿","편의점·역 매점에서"],["후리카케·다시 팩","밥에 뿌리는 양념, 가벼운 선물"],["곤약 젤리","들고 다니며 먹기 좋은 간식"],["편의점 자체 브랜드 과자","세븐·로손·패밀리마트 PB 상품"]] },
+  { ic:"🛍️", t:"기념품 · 돈키호테", alert:"숙소에서 가까운 도톤보리점(관람차 있는 건물)이 밤늦게까지 열어요. 2026년 11월부터 면세는 출국 때 공항에서 환급받는 방식이니 영수증과 물건을 챙기세요.", items:[["오타이산 위장약","한국인이 제일 많이 사는 소화제"],["로이히 츠보코 동전 파스","어깨·허리에 붙이는 작은 파스"],["휴족시간","다리 피로 시트, 여행 중에 바로 써도 좋아요"],["메구리즘 온열 안대","따뜻해지는 일회용 안대"],["로토 안약","종류가 많아 용도 보고 고르기"],["센카 퍼펙트휩 클렌징폼"],["캐릭터 굿즈·과자 대용량 팩","선물 나눠주기용"],["면세 영수증 보관","출국 때 공항 키오스크에서 환급"]] },
+  { ic:"⚠️", t:"한국 들여올 때 주의", items:[["고기 들어간 가공식품은 반입 금지","육포, 고기 건더기 든 식품 등은 검역에 걸려요"],["1인 면세 한도 미화 800달러","넘으면 세관 신고"],["액체·젤은 위탁 수하물로","기내 반입은 100ml 이하만"]] }
 ];
 
 /* 아이콘 */
@@ -436,7 +439,7 @@ const TABS = [
   ["tour","관광",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V11l6-5 6 5v9M10 20v-5h4v5"/></svg>'],
   ["arch","건축",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h8"/></svg>'],
   ["food","맛집",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 21V3c-2 0-3 3-3 7h3"/></svg>'],
-  ["snack","간식",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>'],
+  ["snack","간식·쇼핑",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>'],
   ["prep","준비",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>']
 ];
 
@@ -564,7 +567,7 @@ renderPlan();
 document.getElementById("p-tour").innerHTML = cards("tour", "관광", "오사카성·미술관은 12/28부터 연말 휴관이라 문 여는 곳을 25~27일에 몰았어요.");
 document.getElementById("p-arch").innerHTML = cards("arch", "건축 · 안도 다다오", "연말·월요일 휴관과 예약 여부를 함께 표시했어요.");
 document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보리 오코노미야키, 회전초밥, 장어덮밥, 고베규.") + savedBlock();
-checklist(SNACK, "osaka-2026-snack", "p-snack", "간식", "먹어 본 건 체크해 두세요. 이 기기에 저장돼요.", false);
+checklist(SNACK, "osaka-2026-snack", "p-snack", "간식 · 기념품", "먹어 본 것, 산 것을 체크해 두세요. 이 기기에 저장돼요.", false);
 checklist(PREP, "osaka-2026-checklist-v2", "p-prep", "준비물", "체크한 항목은 이 기기에 저장돼요.", true);
 
 document.getElementById("st-places").textContent = Object.values(P).filter(p => p.cat !== "food" && p.badge !== "숙소").length;
