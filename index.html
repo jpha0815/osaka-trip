@@ -103,6 +103,23 @@
     .daychip small { font-size: 10px; }
     .daychip b { font-size: 14px; }
   }
+  .dash { display: grid; gap: 8px; margin: 18px 0 4px; }
+  .dash .fl { display: block; background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+  .dash .lab { display: block; font-size: 11.5px; font-weight: 800; color: var(--brand); }
+  .dash b { display: block; font-size: 16px; letter-spacing: -0.01em; }
+  .dash em { display: block; font-style: normal; font-size: 12.5px; color: var(--sub); }
+  .daychip .area { display: block; font-style: normal; font-size: 10.5px; color: var(--sub); margin-top: 1px; }
+  .daychip[aria-selected=true] .area { color: var(--faint); }
+  details.mapcard > summary { list-style: none; cursor: pointer; padding: 12px 14px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+  details.mapcard > summary::-webkit-details-marker { display: none; }
+  details.mapcard > summary span { font-weight: 600; font-size: 12px; color: var(--sub); }
+  .legs { margin: -4px 0 16px; }
+  .legs > b { display: block; font-size: 13px; margin: 0 2px 6px; color: var(--sub); }
+  .legrow { display: flex; flex-wrap: wrap; gap: 6px; }
+  .legrow a { font-size: 12.5px; font-weight: 700; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 7px 10px; border-radius: 10px; }
+  details.credits summary { cursor: pointer; font-weight: 700; }
+  .hero { height: 230px; }
+  @media (min-width: 900px) { .dash { grid-template-columns: repeat(3, 1fr); } .hero { height: 320px; } }
   .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
 
   /* place cards */
@@ -230,7 +247,7 @@
     <section class="page" id="p-trend"></section>
   </main>
 
-  <div class="credits" id="credits"></div>
+  <details class="credits"><summary>사진·자료 출처 보기</summary><div id="credits"></div></details>
 </div>
 
 <nav class="tabbar" role="tablist"><div class="in" id="tabs"></div></nav>
@@ -329,10 +346,10 @@ const IMG = {
 /* 장소 데이터 */
 const P = {
   castle: { cat:"tour", badge:"관광", name:"오사카성 천수각", jp:"大阪城天守閣", img:"castle", when:"12/27 낮",
-    meta:[["clock","09:00–17:00 · 입장 16:30까지"],["yen","어른 600엔"]], q:"cid:4831865609044200129",
+    meta:[["clock","09:00–18:00 · 입장 17:30까지"],["yen","어른 1,200엔 (2025년 4월 인상)"]], q:"cid:4831865609044200129",
     tags:[["ok","25~27일 개관"],["no","12/28~1/1 휴관"]], desc:"천수각 꼭대기 전망대에서 오사카 시내가 내려다보여요. 12/28부터 휴관이라 27일 낮으로 넣었어요." },
   namba: { cat:"tour", badge:"관광", name:"난바 파크스", jp:"なんばパークス", img:"namba", when:"12/25",
-    meta:[["pin","난카이 난바역 바로 옆"]], q:"cid:15602370614875201382",
+    meta:[["pin","난카이 난바역 바로 옆"],["pin","설계 존 저드(저드 파트너십) · 2003년"]], q:"cid:15602370614875201382",
     tags:[["","옥상 정원"],["","쇼핑몰"]], desc:"계단식 옥상 정원이 있는 쇼핑몰이에요. 숙소에서 걸어서 5분이라 도착한 날 저녁 전에 들르기 좋아요." },
   kuromon: { cat:"tour", badge:"시장", name:"구로몬 시장", jp:"黒門市場", img:"kuromon", when:"12/28 아침&점심",
     meta:[["pin","닛폰바시역 10번 출구 바로"],["clock","가게마다 영업시간·휴무가 달라요"]], q:"cid:12402117845945925953",
@@ -341,29 +358,29 @@ const P = {
     meta:[["pin","신사이바시 미도스지 · 다이마루 신사이바시 · 한큐 우메다 본점 · 난바 다카시마야"]], q:"大丸心斎橋店",
     tags:[["","구로몬에서 도보"],["","우메다는 지하철 10분"]],
     desc:"미도스지 대로에 브랜드 단독 매장이 모여 있고, 다이마루 신사이바시는 역과 지하로 이어져요. 찾는 브랜드가 없으면 한큐 우메다 본점으로 가세요.",
-    alert:"2026년 11월부터 면세가 환급 방식으로 바뀌었어요. 세금 포함 가격으로 결제하고, 출국 때 간사이공항 키오스크에서 여권으로 반출 확인을 받으면 카드로 환급돼요. 한국 입국 시 1인 면세 한도는 미화 800달러예요." },
+    alert:"2026년 11월부터 면세가 환급 방식으로 바뀌었어요. 세금 포함 가격으로 결제하고, 출국 때 귀국 공항(고베공항 T2)에서 여권으로 반출 확인을 받으면 카드로 환급돼요. 면세품을 위탁 수하물에 넣을 거면 짐 맡기기 전에 먼저 세관 확인을 받으세요. 한국 입국 시 1인 면세 한도는 미화 800달러예요." },
   sky: { cat:"tour", badge:"전망대", name:"우메다 스카이빌딩 공중정원", jp:"梅田スカイビル 空中庭園展望台", img:"sky", when:"12/28 해질녘",
-    meta:[["clock","9:30–22:30 · 입장 22:00까지 · 연중무휴"],["yen","어른 2,000엔 안팎 (온라인 예매가 더 싸요)"],["pin","오사카역·우메다역 도보 약 10분"]], q:"梅田スカイビル 空中庭園展望台",
+    meta:[["clock","9:30–22:30 · 입장 22:00까지 · 연중무휴"],["yen","어른 2,000엔 안팎 (온라인 예매가 더 싸요)"],["pin","오사카역·우메다역 도보 약 10분"],["pin","설계 하라 히로시 · 1993년"]], q:"梅田スカイビル 空中庭園展望台",
     tags:[["","지상 173m"],["","360도 옥상 전망대"]], desc:"건물 3층에서 전용 엘리베이터로 35층에 올라가서, 시스루 에스컬레이터를 타고 꼭대기로 가요. 12월 말 해 지는 시간이 5시쯤이라 4시 반쯤 올라가면 노을과 야경을 다 볼 수 있어요." },
   kobe: { cat:"tour", badge:"근교", name:"고베 하루", jp:"神戸", img:"kobeport", when:"12/26",
     meta:[["train","우메다에서 한큐·JR로 약 30분"]], q:"メリケンパーク",
-    tags:[["","효고현립미술관"],["","고베규 점심"],["","메리켄 파크"]], desc:"오전에 안도 다다오의 효고현립미술관, 점심에 고베규를 먹고 항구 쪽 메리켄 파크를 산책하는 코스예요." },
+    tags:[["","효고현립미술관"],["","고베규 저녁"],["","메리켄 파크"]], desc:"오후에 안도 다다오의 효고현립미술관을 보고 메리켄 파크를 산책한 뒤, 저녁에 고베규를 먹고 항구 야경까지 보는하는 코스예요." },
 
   sayama: { cat:"arch", badge:"안도 다다오", name:"사야마이케 박물관", jp:"狭山池博物館", img:"sayama", when:"12/26",
-    meta:[["clock","10:00–17:00 · 월요일 휴관"],["train","난카이 난바 → 오사카사야마시역"]], q:"大阪府立狭山池博物館",
+    meta:[["pin","설계 안도 다다오 · 2001년 개관"],["clock","10:00–17:00 · 월요일 휴관"],["train","난카이 난바 → 오사카사야마시역"]], q:"大阪府立狭山池博物館",
     tags:[["ok","26일(토) 개관"],["no","12/28~1/4 휴관"]],
     desc:"폭포처럼 물이 떨어지는 물의 정원을 지나 들어가는 박물관이에요.",
-    alert:"상설전시실이 천장 공사로 2026년 8월 말까지 닫힐 예정이었어요. 다시 열었는지 출발 전에 확인하세요." },
+    alert:"천장 공사로 2026년 8월 말까지 휴관했다가 9월에 다시 문을 연 것으로 알려져 있어요. 출발 전 공식 사이트에서 한 번만 확인하세요." },
   hyogo: { cat:"arch", badge:"안도 다다오", name:"효고현립미술관", jp:"兵庫県立美術館", img:"hyogo", when:"12/26",
-    meta:[["clock","10:00–18:00 · 입장 17:30까지 · 월요일 휴관"],["pin","고베 이와야역 도보"]], q:"兵庫県立美術館",
+    meta:[["pin","설계 안도 다다오 · 2002년 개관"],["clock","10:00–18:00 · 입장 17:30까지 · 월요일 휴관"],["pin","고베 이와야역 도보"]], q:"兵庫県立美術館",
     tags:[["ok","25~27일 개관"],["no","12/28~1/4 휴관"]], desc:"원형 테라스와 나선 계단이 유명해요. 지금 컬렉션전 '전위란 무엇인가'를 하고 있어요." },
-  nakka: { cat:"arch", badge:"미술관", name:"나카노시마 미술관", jp:"大阪中之島美術館", img:"nakka", when:"12/27",
-    meta:[["clock","10:00–17:00 · 입장 16:30까지 · 월요일 휴관"],["pin","기타구 나카노시마 4-3-1 · 와타나베바시역 도보 5분"]], q:"cid:6941580212510908514",
+  nakka: { cat:"arch", badge:"엔도 가쓰히코", name:"나카노시마 미술관", jp:"大阪中之島美術館", img:"nakka", when:"12/27",
+    meta:[["pin","설계 엔도 가쓰히코 · 2022년 개관"],["clock","10:00–17:00 · 입장 16:30까지 · 월요일 휴관"],["pin","기타구 나카노시마 4-3-1 · 와타나베바시역 도보 5분"]], q:"cid:6941580212510908514",
     tags:[["ok","27일(일) 개관"],["no","월요일 휴관 → 28일 불가"],["","저장한 곳"]],
     desc:"검은 상자 같은 건물 안을 계단과 통로가 관통하는 미술관이에요. 지금 대영박물관 일본미술 컬렉션전 '백화요란'(~1/31)을 하고 있어요. 연말 휴관 시작일은 출발 전에 공식 사이트에서 확인하세요." },
   books: { cat:"arch", badge:"안도 다다오", name:"고도모 혼노모리 나카노시마", jp:"こども本の森 中之島", img:"books", when:"선택",
-    meta:[["clock","9:30–17:00 · 90분 교대제"],["ticket","홈페이지 예약 필수"]], q:"こども本の森 中之島",
-    tags:[["no","월요일·연말 휴관"]], desc:"3층까지 벽 전체가 책장인 건물이에요. 25일 오전에 시간이 나면 예약하고 들르세요." },
+    meta:[["pin","설계 안도 다다오 · 2020년 개관"],["clock","9:30–17:00 · 90분 교대제"],["ticket","홈페이지 예약 필수"]], q:"こども本の森 中之島",
+    tags:[["no","월요일·연말 휴관"]], desc:"3층까지 벽 전체가 책장인 건물이에요. 이번 일정엔 시간이 잘 안 맞아요. 27일 나카노시마에서 시간이 남으면 예약하고 들르세요." },
   light: { cat:"arch", badge:"안도 다다오", name:"빛의 교회", jp:"茨木春日丘教会", img:"light", when:"이번엔 X",
     meta:[["clock","13:30–16:00 · 정해진 견학일만"],["ticket","1개월 전 예약 필수"]], q:"茨木春日丘教会",
     tags:[["no","예약 마감"]], desc:"벽의 십자 틈으로 빛이 들어오는 안도 다다오의 대표작이에요. 이번 여행에서는 예약이 어려워서 다음으로 미뤄요." },
@@ -439,17 +456,17 @@ function drawMap(d) {
 
 /* 일정: s=장소, m=이동, h=숙소, t=시간 표시 */
 const DAYS = [
-  { d:"25", w:"금", title:"출국 · 난바 · 도톤보리", note:"아침&점심은 인천공항에서. 진에어 LJ329 · 인천 T2 12:00 → 간사이 T1 13:50", plan:[
+  { d:"25", w:"금", a:"난바", title:"출국 · 난바 · 도톤보리", note:"아침&점심은 인천공항에서. 진에어 LJ329 · 인천 T2 12:00 → 간사이 T1 13:50", plan:[
     {m:"🏠", t:"08:00", x:"집(잠실) 출발 → 잠실역 6200번 공항버스 약 1시간 20분 (또는 9호선 → 김포공항 → 공항철도)", s2:"진에어는 T2 · 버스는 T1 거쳐 T2"},
     {m:"🍳", t:"10:00 아침&점심", x:"인천공항 T2 · 체크인·출국심사 마치고 면세구역 식당가에서", s2:"탑승은 11:20쯤 시작"},
     {m:"✈️", t:"12:00 → 13:50", x:"인천 T2 → 간사이 T1 · 입국심사·수하물 약 1시간"},
     {m:"🚆", t:"15:00", x:"난카이 라피트 약 34~40분 또는 공항급행 약 45~50분 → 난바역 → 숙소 도보 3~4분"},
     {h:1, t:"16:00", x:"체크인 (15:00부터)"},
-    {s:"namba", t:"16:30 투어", s2:"숙소에서 도보 5분 · 해질녘 옥상 정원"},
+    {s:"namba", t:"16:30 투어", s2:"숙소에서 도보 5분 · 비행기가 늦으면 빼고 바로 저녁(선택)"},
     {s:"chibo", t:"18:30 저녁", s2:"난바 파크스에서 도보 약 10분"},
     {m:"🌃", t:"저녁 후", x:"도톤보리 야경 산책 + 오도리 다코 타코야키 (저장한 곳)", s2:"숙소까지 도보 약 7분"}
   ]},
-  { d:"26", w:"토", title:"사야마이케 · 고베", note:"나카노시마 미술관을 27일에 넣느라 사야마이케를 오늘 오전으로 옮겼어요. 둘 다 월요일·12/28부터 휴관이라 25~27일 안에 가야 해요.", plan:[
+  { d:"26", w:"토", a:"고베", title:"사야마이케 · 고베", note:"나카노시마 미술관을 27일에 넣느라 사야마이케를 오늘 오전으로 옮겼어요. 둘 다 월요일·12/28부터 휴관이라 25~27일 안에 가야 해요.", plan:[
     {h:1, t:"09:40", x:"숙소 출발 → 난바"},
     {m:"🍳", t:"10:00 아침&점심", x:"난카이 난바역 근처에서 아침&점심 (난바 파크스·난바 시티 식당가)"},
     {m:"🚆", x:"난카이 난바역 → 고야선 급행 → 오사카사야마시역 약 25~30분 → 박물관 도보 약 10분"},
@@ -460,7 +477,7 @@ const DAYS = [
     {s:"beef", t:"18:00 저녁", s2:"산노미야 · 예약 필수"},
     {m:"🌃", t:"저녁 후", x:"메리켄 파크·포트타워 야경 → 모토마치역 → 한신선 → 오사카난바 약 45분 → 숙소", s2:"21:30쯤 숙소 도착"}
   ]},
-  { d:"27", w:"일", title:"오사카성 · 나카노시마 미술관", note:"오사카성과 나카노시마 미술관 모두 오늘이 마지막 기회예요(28일 휴관). 미술관에서 저녁 장어집까지 걸어서 15분이에요.", plan:[
+  { d:"27", w:"일", a:"오사카성", title:"오사카성 · 나카노시마 미술관", note:"오사카성과 나카노시마 미술관 모두 오늘이 마지막 기회예요(28일 휴관). 미술관에서 저녁 장어집까지 걸어서 15분이에요.", plan:[
     {h:1, t:"10:40", x:"숙소 출발 → 도톤보리 도보 약 7분"},
     {s:"daiki", t:"11:00 아침&점심", s2:"개점 시간에 맞춰 가면 덜 기다려요"},
     {m:"🚇", x:"닛폰바시역 → 사카이스지선·주오선 → 다니마치욘초메역 약 15분 → 천수각 도보 약 15분"},
@@ -471,23 +488,23 @@ const DAYS = [
     {s:"kikukawa", t:"18:00 저녁", s2:"90분제, 웹 예약"},
     {m:"🌃", t:"저녁 후", x:"나카노시마 강변 야경 산책 → 요도야바시역 → 미도스지선 → 난바 약 10분", s2:"피곤하면 바로 숙소로"}
   ]},
-  { d:"28", w:"월", title:"시장 · 쇼핑 · 우메다 스카이", note:"미술관 대부분이 쉬는 날이라 시장과 쇼핑으로. 우메다 스카이는 해 질 무렵에 맞췄어요.", plan:[
+  { d:"28", w:"월", a:"우메다", title:"시장 · 쇼핑 · 우메다 스카이", note:"미술관 대부분이 쉬는 날이라 시장과 쇼핑으로. 우메다 스카이는 해 질 무렵에 맞췄어요.", plan:[
     {h:1, t:"09:50", x:"숙소 출발 → 구로몬 시장 도보 약 5~10분"},
     {s:"kuromon", t:"10:00 아침&점심", s2:"참치덮밥·과일·와규 꼬치"},
     {m:"🚶", x:"구로몬 → 신사이바시 도보 약 15분"},
     {s:"shop", t:"11:30 투어 1", s2:"신사이바시 · 파블로 치즈타르트 (저장한 곳)"},
     {m:"🚇", x:"신사이바시역 → 미도스지선 → 우메다역 약 10분 · 한큐 우메다 본점, 그르니에 (저장한 곳)"},
-    {m:"🚶", x:"한큐 우메다 → 우메다 스카이빌딩 도보 약 10분"},
-    {s:"sky", t:"16:30 투어 2", s2:"노을 → 야경 · 온라인 예매"},
+    {m:"🌳", x:"한큐 우메다 → 그랑 그린 오사카(우메키타 공원) 지나서 → 스카이빌딩 도보 약 15분 (선택 경유)"},
+    {s:"sky", t:"15:45 투어 2", s2:"일몰 16:55 · 매표·엘리베이터 대기 감안 · 온라인 예매"},
     {m:"🚇", x:"우메다역 → 미도스지선 → 난바역 약 15분 · 쇼핑백은 숙소에"},
     {m:"🍖", t:"18:45 저녁", x:"와규 이다텐 · 난바 1-8-20, 숙소 도보 5분 (저장한 곳)", s2:"월요일 영업·예약 여부 확인"},
     {m:"🛍️", t:"저녁 후", x:"돈키호테 도톤보리점 · 숙소 앞 편의점에서 기념품 쇼핑 (간식·쇼핑 탭 리스트)", s2:"숙소 들어가서 짐 싸기 · 내일 10시 체크아웃"}
   ]},
-  { d:"29", w:"화", title:"고베공항에서 귀국", note:"오는 편은 고베공항이에요. 진에어 LJ282 · 고베 T2 15:30 → 인천 T2 18:15", plan:[
+  { d:"29", w:"화", a:"귀국", title:"고베공항에서 귀국", note:"오는 편은 고베공항이에요. 진에어 LJ282 · 고베 T2 15:30 → 인천 T2 18:15", plan:[
     {h:1, t:"10:00", x:"체크아웃 → 오사카난바역 → 한신 난바선 → 고베산노미야역 약 45분", s2:"짐은 산노미야역 코인로커에"},
-    {m:"🍳", t:"11:00 아침&점심", x:"산노미야에서 아침&점심 · 고베규 한 번 더, 또는 난킨마치"},
-    {m:"🚝", t:"13:00", x:"산노미야 → 포트라이너 → 고베공항역 약 18분 (340엔)", s2:"국제선은 2터미널(T2) · 1터미널과 다른 건물"},
-    {m:"🧾", t:"13:30", x:"T2 체크인 · 출국 전 면세 환급 확인"},
+    {m:"🍳", t:"10:50 아침&점심", x:"산노미야에서 아침&점심 · 고베규 한 번 더, 또는 난킨마치 (12시 전 마무리)"},
+    {m:"🚝", t:"12:15", x:"산노미야 → 포트라이너 → 고베공항역 약 18분 (340엔) → T2 도착 12:30~12:45 목표", s2:"국제선은 2터미널(T2) · 1터미널과 다른 건물"},
+    {m:"🧾", t:"12:45", x:"면세품 세관 확인 먼저(위탁할 면세품이 있으면 짐 맡기기 전) → T2 체크인 → 출국 심사"},
     {m:"✈️", t:"15:30 → 18:15", x:"고베 T2 → 인천 T2"},
     {m:"🍽️", t:"19:00 저녁", x:"인천공항 T2 식당가에서 저녁, 또는 잠실 도착해서"},
     {m:"🏠", t:"20:30쯤", x:"6200번 공항버스 → 잠실역 약 1시간 20분 → 집"}
@@ -589,7 +606,7 @@ const SAVED = [
 ];
 function savedBlock() {
   return `<div class="ph" style="margin-top:28px"><h2 style="font-size:20px">저장한 곳 · 지인 추천 · 아이스크림</h2><span>${SAVED.reduce((a,g)=>a+g.items.length,0)}곳</span></div>
-  <p class="lead">내 구글 지도 '가고 싶은 장소'의 오사카 장소, 지인이 추천한 곳, 유명 아이스크림 가게예요. 누르면 지도가 열려요.</p>
+  <p class="lead">내 구글 지도 '가고 싶은 장소'의 오사카 장소, 지인이 추천한 곳, 유명 아이스크림 가게예요. 누르면 지도가 열려요. 사진은 대부분 같은 음식의 참고 사진이고 실제 가게 사진은 아니에요.</p>
   <div class="groups">${SAVED.map(g => `<div class="group"><div class="gh"><span class="ic">${({"식사":"🍜","구경":"🖼️","지인 추천":"👥","아이스크림":"🍦"})[g.g]||"🍰"}</span><b>${g.g}</b><small>${g.items.length}곳</small></div>
     <ul class="items">${g.items.map(([n,jp,where,day,q,th]) => `<li><a class="saved" href="${mapUrl(q)}" target="_blank" rel="noopener">${th && IMG[th] ? `<img class="thumb big" src="${IMG[th][0]}" alt="" loading="lazy">` : `<span class="thumb big ph">${({"식사":"🍜","구경":"🖼️","지인 추천":"👥","아이스크림":"🍦"})[g.g]||"🍰"}</span>`}<span class="svtx"><b>${n}</b>${jp?` <i>${jp}</i>`:""}<em>${where}</em><span class="sday">${day}</span></span></a></li>`).join("")}</ul></div>`).join("")}</div>`;
 }
@@ -603,7 +620,7 @@ const TRENDS = [
     ["OSAKA 빛의 르네상스 · 나카노시마","나카노시마 · 요도야바시역","중앙공회당 프로젝션 매핑(17:30~21:30)은 12/25까지. 케야키 가로수 일루미네이션 거리는 12/31까지 17~25시.","25일 밤이면 매핑까지, 27일 밤 산책 때는 일루미네이션만","大阪市中央公会堂", "t_hikari"],
     ["미도스지 일루미네이션","우메다~난바 미도스지 대로","미도스지 4km 가로수에 불이 들어오는 겨울 행사. 12/31까지 17시~25시.","28일 신사이바시 쇼핑 후 저녁에 자연스럽게 보게 됨","御堂筋イルミネーション", "midosuji"],
     ["그랑 그린 오사카 · 우메키타 공원","오사카역 북쪽 · 우메다 스카이 옆","2024년에 문 연 도심 공원·복합시설. 잔디밭과 카페, 해질녘 산책 코스로 인기.","28일 우메다 스카이 가는 길에 30분","グラングリーン大阪", "t_green"],
-    ["하루카스 300 야경","덴노지 · 미도스지선 약 10분","일본 최고층 빌딩 전망대. 밤 풍경을 첫손에 꼽는 곳.","우메다 스카이와 겹치니 둘 중 하나","あべのハルカス300", "t_harukas"],
+    ["하루카스 300 야경","덴노지 · 미도스지선 약 10분","높이 300m 아베노 하루카스 꼭대기 전망대. 밤 풍경을 첫손에 꼽는 곳.","우메다 스카이와 겹치니 둘 중 하나","あべのハルカス300", "t_harukas"],
     ["츠텐카쿠 타워 슬라이더 · 신세카이","신세카이 · 숙소에서 지하철 2정거장","츠텐카쿠 60m 높이에서 10초 만에 내려오는 미끄럼틀. 레트로 거리와 쿠시카츠까지 한 번에.","저녁 후 1~2시간 코스로 가능","通天閣", "t_tsutenkaku"],
     ["텐시바 크리스마스 마켓","덴노지 공원","소시지·스튜·디저트를 파는 크리스마스 마켓. 12/25까지.","25일 저녁에만 가능","てんしば", "t_tenshiba"],
     ["츠루하시 코리아타운 · 야키니쿠 골목","츠루하시역 앞","오사카 야키니쿠의 성지로 꼽히는 골목과 코리아타운 시장.","저녁 한 끼로 대체 가능","鶴橋商店街", "t_tsuruhashi"]
@@ -635,17 +652,25 @@ function trendPage() {
 }
 
 /* 일정 페이지 */
+let mapOpen = true;
 let curDay = 0;
+(() => { const t = new Date(), d = new Date(t.getTime() + (t.getTimezoneOffset() + 540) * 60000); if (d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() >= 25 && d.getDate() <= 29) curDay = d.getDate() - 25; })();
 function renderPlan() {
   const day = DAYS[curDay];
   document.getElementById("p-plan").innerHTML = `
+    <div class="dash">
+      <div class="fl"><span class="lab">가는 편 · LJ329</span><b>12/25 12:00 → 13:50</b><em>인천 T2 → 간사이 T1</em></div>
+      <div class="fl"><span class="lab">오는 편 · LJ282</span><b>12/29 15:30 → 18:15</b><em>고베 T2 → 인천 T2</em></div>
+      <a class="fl" href="${mapUrl(P.hotel.q)}" target="_blank" rel="noopener"><span class="lab">숙소 · 4박</span><b>웰리나 호텔 프리미어 난바</b><em>난카이 난바역 도보 3~4분 · 지도 ›</em></a>
+    </div>
     <div class="ph"><h2>여행 일정</h2><span>4박 5일</span></div>
-    <div class="planwrap"><div class="dayrow" role="tablist">${DAYS.map((d,i) => `<button class="daychip" role="tab" aria-selected="${i===curDay}" data-i="${i}"><small>DAY ${i+1} · ${d.w}</small><b>12/${d.d}</b></button>`).join("")}</div><div class="daybody">
+    <div class="planwrap"><div class="dayrow" role="tablist">${DAYS.map((d,i) => `<button class="daychip" role="tab" aria-selected="${i===curDay}" data-i="${i}"><small>DAY ${i+1} · ${d.w}</small><b>12/${d.d}</b><i class="area">${d.a}</i></button>`).join("")}</div><div class="daybody">
     <div class="ph" style="margin-top:10px"><h2 style="font-size:18px">${day.title}</h2></div>
     ${day.note ? `<div class="daynote">${day.note}</div>` : ""}
-    <div class="mapcard"><div id="daymap" role="img" aria-label="${day.d}일 코스 지도"></div>
+    <details class="mapcard" id="mapbox" ${mapOpen ? "open" : ""}><summary>🗺️ 코스 지도 <span>접기·펼치기</span></summary><div id="daymap" role="img" aria-label="${day.d}일 코스 지도"></div>
       <div class="maprow"><a class="btn pri" href="${dirUrl(ROUTES[day.d])}" target="_blank" rel="noopener">${I.map} 구글 지도에서 코스 열기</a></div>
-      <p class="mapnote">구글 지도 앱에서 순서대로 경유지가 찍혀요. 전철 경로는 각 구간을 눌러 '대중교통'으로 바꿔 보세요.</p></div>
+      <p class="mapnote">위 버튼은 하루 코스 전체(경유지 포함)예요. 전철 길찾기는 아래 구간 버튼을 누르세요.</p></details>
+    <div class="legs"><b>구간별 대중교통 길찾기</b><div class="legrow">${ROUTES[day.d].r.slice(0,-1).map((k,i) => { const n = ROUTES[day.d].r[i+1]; return `<a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(L[k][1])}&destination=${encodeURIComponent(L[n][1])}&travelmode=transit" target="_blank" rel="noopener">${L[k][0]} → ${L[n][0]}</a>`; }).join("")}</div></div>
     <ol class="tl">${(() => { let n = 0; return day.plan.map(it => {
       if (it.m) return `<li class="mv"><span class="mvic">${it.m}</span><div class="move">${it.t ? `<b>${it.t}</b> ` : ""}${it.x}${it.s2 ? `<em>${it.s2}</em>` : ""}</div></li>`;
       if (it.h) return `<li><span class="dot hotel">🏨</span><div class="stop" data-go="hotel"><div class="ph-ic">🏨</div><div><small class="tm">${it.t||""}</small><b>숙소 · 웰리나 호텔</b><span>${it.x||""}</span></div></div></li>`;
@@ -655,6 +680,7 @@ function renderPlan() {
     <div class="actions" style="margin:4px 0 0"><a class="btn sec" href="${mapUrl(P.hotel.q)}" target="_blank" rel="noopener">${I.map} 숙소 지도</a></div></div></div>`;
   document.querySelectorAll(".daychip").forEach(b => b.onclick = () => { curDay = +b.dataset.i; renderPlan(); });
   drawMap(day.d);
+  const mb = document.getElementById("mapbox"); if (mb) mb.addEventListener("toggle", () => { mapOpen = mb.open; if (mb.open) drawMap(day.d); });
   document.querySelectorAll("[data-go]").forEach(s => s.onclick = () => goCard(s.dataset.go));
 }
 function goCard(id) {
@@ -700,6 +726,7 @@ function show(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "p-" + id));
   document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === id));
   try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  if (id === "plan" && typeof lmap !== "undefined" && lmap) setTimeout(() => drawMap(DAYS[curDay].d), 30);
   window.scrollTo({ top: document.querySelector(".stats").offsetTop - 12 });
 }
 document.getElementById("tabs").innerHTML = TABS.map(([id, label, svg]) => `<button role="tab" data-t="${id}" aria-selected="${id==="plan"}">${svg}<span>${label}</span></button>`).join("");
@@ -707,7 +734,7 @@ document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => show(
 
 renderPlan();
 document.getElementById("p-tour").innerHTML = cards("tour", "관광", "오사카성·미술관은 12/28부터 연말 휴관이라 문 여는 곳을 25~27일에 몰았어요.");
-document.getElementById("p-arch").innerHTML = cards("arch", "건축 · 안도 다다오", "연말·월요일 휴관과 예약 여부를 함께 표시했어요.");
+document.getElementById("p-arch").innerHTML = cards("arch", "건축 답사", "안도 다다오 4곳과 엔도 가쓰히코의 나카노시마 미술관이에요. 카드마다 설계자·개관 연도, 연말·월요일 휴관, 예약 여부를 표시했어요. 난바 파크스·우메다 스카이빌딩 설계자는 관광 탭 카드에 있어요.");
 document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보리 오코노미야키, 회전초밥, 장어덮밥, 고베규.") + savedBlock();
 checklist(SNACK, "osaka-2026-snack-v3", "p-snack", "간식 · 기념품", "먹어 본 것, 산 것을 체크해 두세요. 이 기기에 저장돼요.", false);
 checklist(PREP, "osaka-2026-checklist-v2", "p-prep", "준비물", "체크한 항목은 이 기기에 저장돼요.", true);
