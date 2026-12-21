@@ -612,7 +612,7 @@ renderPlan();
 document.getElementById("p-tour").innerHTML = cards("tour", "관광", "오사카성·미술관은 12/28부터 연말 휴관이라 문 여는 곳을 25~27일에 몰았어요.");
 document.getElementById("p-arch").innerHTML = cards("arch", "건축 · 안도 다다오", "연말·월요일 휴관과 예약 여부를 함께 표시했어요.");
 document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보리 오코노미야키, 회전초밥, 장어덮밥, 고베규.") + savedBlock();
-checklist(SNACK, "osaka-2026-snack", "p-snack", "간식 · 기념품", "먹어 본 것, 산 것을 체크해 두세요. 이 기기에 저장돼요.", false);
+checklist(SNACK, "osaka-2026-snack-v2", "p-snack", "간식 · 기념품", "먹어 본 것, 산 것을 체크해 두세요. 이 기기에 저장돼요.", false);
 checklist(PREP, "osaka-2026-checklist-v2", "p-prep", "준비물", "체크한 항목은 이 기기에 저장돼요.", true);
 
 document.getElementById("st-places").textContent = Object.values(P).filter(p => p.cat !== "food" && p.badge !== "숙소").length;
