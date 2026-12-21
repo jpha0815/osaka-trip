@@ -120,6 +120,8 @@
   details.credits summary { cursor: pointer; font-weight: 700; }
   .hero { height: 230px; }
   @media (min-width: 900px) { .dash { grid-template-columns: repeat(3, 1fr); } .hero { height: 320px; } }
+  .move.dessert { background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--ink); border-radius: 10px; padding: 7px 10px; }
+  .move.dessert b { color: var(--brand); }
   .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
 
   /* place cards */
@@ -463,7 +465,9 @@ const DAYS = [
     {m:"🚆", t:"15:00", x:"난카이 라피트 약 34~40분 또는 공항급행 약 45~50분 → 난바역 → 숙소 도보 3~4분"},
     {h:1, t:"16:00", x:"체크인 (15:00부터)"},
     {s:"namba", t:"16:30 투어", s2:"숙소에서 도보 5분 · 비행기가 늦으면 빼고 바로 저녁(선택)"},
+    {ds:1, x:"홋쿄쿠 난바 본점 · 아이스캔디+타이야키 (난바역 근처, 아이스 백명점)"},
     {s:"chibo", t:"18:30 저녁", s2:"난바 파크스에서 도보 약 10분"},
+    {ds:1, x:"도톤보리 산책하며: 오도리 다코(저장) · 나루토 타이야키(새벽 2시까지) · 리쿠로 오지상 치즈케이크"},
     {m:"🌃", t:"저녁 후", x:"도톤보리 야경 산책 + 오도리 다코 타코야키 (저장한 곳)", s2:"숙소까지 도보 약 7분"}
   ]},
   { d:"26", w:"토", a:"고베", title:"사야마이케 · 고베", note:"나카노시마 미술관을 27일에 넣느라 사야마이케를 오늘 오전으로 옮겼어요. 둘 다 월요일·12/28부터 휴관이라 25~27일 안에 가야 해요.", plan:[
@@ -480,10 +484,12 @@ const DAYS = [
   { d:"27", w:"일", a:"오사카성", title:"오사카성 · 나카노시마 미술관", note:"오사카성과 나카노시마 미술관 모두 오늘이 마지막 기회예요(28일 휴관). 미술관에서 저녁 장어집까지 걸어서 15분이에요.", plan:[
     {h:1, t:"10:40", x:"숙소 출발 → 도톤보리 도보 약 7분"},
     {s:"daiki", t:"11:00 아침&점심", s2:"개점 시간에 맞춰 가면 덜 기다려요"},
+    {ds:1, x:"같은 건물 오도리 다코 타코야키(저장) 한 접시"},
     {m:"🚇", x:"닛폰바시역 → 사카이스지선·주오선 → 다니마치욘초메역 약 15분 → 천수각 도보 약 15분"},
     {s:"castle", t:"12:30 투어 1"},
     {m:"🚇", x:"다니마치욘초메역 → 주오선 → 혼마치 → 요쓰바시선 → 히고바시역 약 20분 → 도보 약 10분"},
     {s:"nakka", t:"14:45 투어 2", s2:"입장 16:30까지 · 17:00 폐관"},
+    {ds:1, x:"저녁 전 모토 커피(기타하마 강변 테라스) 커스터드 푸딩 · 트렌드 탭"},
     {m:"🚶", x:"미술관 → 나카노시마 강변 → 요도야바시 게이트타워 도보 약 15분", s2:"아미지마 찻집은 다음 기회에"},
     {s:"kikukawa", t:"18:00 저녁", s2:"90분제, 웹 예약"},
     {m:"🌃", t:"저녁 후", x:"나카노시마 강변 야경 산책 → 요도야바시역 → 미도스지선 → 난바 약 10분", s2:"피곤하면 바로 숙소로"}
@@ -491,13 +497,17 @@ const DAYS = [
   { d:"28", w:"월", a:"우메다", title:"시장 · 쇼핑 · 우메다 스카이", note:"미술관 대부분이 쉬는 날이라 시장과 쇼핑으로. 우메다 스카이는 해 질 무렵에 맞췄어요.", plan:[
     {h:1, t:"09:50", x:"숙소 출발 → 구로몬 시장 도보 약 5~10분"},
     {s:"kuromon", t:"10:00 아침&점심", s2:"참치덮밥·과일·와규 꼬치"},
+    {ds:1, x:"시장 안 다이와 과원 · 과일 롤케이크·생과일 주스"},
     {m:"🚶", x:"구로몬 → 신사이바시 도보 약 15분"},
     {s:"shop", t:"11:30 투어 1", s2:"신사이바시 · 파블로 치즈타르트 (저장한 곳)"},
+    {ds:1, x:"신사이바시: 파블로 치즈타르트(저장) · 시로이치 우유 생아이스 · 후쿠하치 타이야키 · 점심 대안 멘야 쇼스케 마제소바(진인수 픽)"},
     {m:"🚇", x:"신사이바시역 → 미도스지선 → 우메다역 약 10분 · 한큐 우메다 본점, 그르니에 (저장한 곳)"},
+    {ds:1, x:"우메다: 그르니에 밀푀유(저장) · 아 르 로익 젤라토(한큐 안) · 시루크렘 소프트크림 · 카스카드 연유소금빵(이소연 픽) · 사자에 타이야키(다이마루 지하)"},
     {m:"🌳", x:"한큐 우메다 → 그랑 그린 오사카(우메키타 공원) 지나서 → 스카이빌딩 도보 약 15분 (선택 경유)"},
     {s:"sky", t:"15:45 투어 2", s2:"일몰 16:55 · 매표·엘리베이터 대기 감안 · 온라인 예매"},
     {m:"🚇", x:"우메다역 → 미도스지선 → 난바역 약 15분 · 쇼핑백은 숙소에"},
     {m:"🍖", t:"18:45 저녁", x:"와규 이다텐 · 난바 1-8-20, 숙소 도보 5분 (저장한 곳)", s2:"월요일 영업·예약 여부 확인"},
+    {ds:1, x:"저녁 후 루제리 젤라토(난바, 월요일 영업) 또는 홋쿄쿠"},
     {m:"🛍️", t:"저녁 후", x:"돈키호테 도톤보리점 · 숙소 앞 편의점에서 기념품 쇼핑 (간식·쇼핑 탭 리스트)", s2:"숙소 들어가서 짐 싸기 · 내일 10시 체크아웃"}
   ]},
   { d:"29", w:"화", a:"귀국", title:"고베공항에서 귀국", note:"오는 편은 고베공항이에요. 진에어 LJ282 · 고베 T2 15:30 → 인천 T2 18:15", plan:[
@@ -672,6 +682,7 @@ function renderPlan() {
       <p class="mapnote">위 버튼은 하루 코스 전체(경유지 포함)예요. 전철 길찾기는 아래 구간 버튼을 누르세요.</p></details>
     <div class="legs"><b>구간별 대중교통 길찾기</b><div class="legrow">${ROUTES[day.d].r.slice(0,-1).map((k,i) => { const n = ROUTES[day.d].r[i+1]; return `<a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(L[k][1])}&destination=${encodeURIComponent(L[n][1])}&travelmode=transit" target="_blank" rel="noopener">${L[k][0]} → ${L[n][0]}</a>`; }).join("")}</div></div>
     <ol class="tl">${(() => { let n = 0; return day.plan.map(it => {
+      if (it.ds) return `<li class="mv"><span class="mvic">🍰</span><div class="move dessert"><b>근처 디저트</b> ${it.x}</div></li>`;
       if (it.m) return `<li class="mv"><span class="mvic">${it.m}</span><div class="move">${it.t ? `<b>${it.t}</b> ` : ""}${it.x}${it.s2 ? `<em>${it.s2}</em>` : ""}</div></li>`;
       if (it.h) return `<li><span class="dot hotel">🏨</span><div class="stop" data-go="hotel"><div class="ph-ic">🏨</div><div><small class="tm">${it.t||""}</small><b>숙소 · 웰리나 호텔</b><span>${it.x||""}</span></div></div></li>`;
       const p = P[it.s]; n++;
