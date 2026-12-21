@@ -237,6 +237,7 @@ const IMG = {
   takoyaki: [W+"7/7e/Honkeohtako%27s_takoyaki%2C_Osaka%3B_December_2013_%2802%29.jpg/960px-Honkeohtako%27s_takoyaki%2C_Osaka%3B_December_2013_%2802%29.jpg", "City Foodsters", "CC BY 2.0", "File:Honkeohtako's_takoyaki,_Osaka;_December_2013_(02).jpg"],
   konbini:  [W+"0/04/Convenience_store_interior.jpg/960px-Convenience_store_interior.jpg", "Japanexperterna", "CC BY-SA 3.0", "File:Convenience_store_interior.jpg"],
   nakka:    [W+"3/34/Nakanoshima_Museum_of_Art%2C_Osaka.jpg/960px-Nakanoshima_Museum_of_Art%2C_Osaka.jpg", "Sakai Yayoi", "CC0", "File:Nakanoshima_Museum_of_Art,_Osaka.jpg"],
+  sky:      [W+"1/15/Osaka_skyline_at_night_from_Umeda_Sky_Building.jpg/960px-Osaka_skyline_at_night_from_Umeda_Sky_Building.jpg", "Kaiza96", "CC BY-SA 3.0", "File:Osaka_skyline_at_night_from_Umeda_Sky_Building.jpg"],
   dotonbori:[W+"4/47/Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg/960px-Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg", "Martin Falbisoner", "CC BY-SA 4.0", "File:Dotonbori,_Osaka,_at_night,_November_2016.jpg"]
 };
 
@@ -256,6 +257,9 @@ const P = {
     tags:[["","구로몬에서 도보"],["","우메다는 지하철 10분"]],
     desc:"미도스지 대로에 브랜드 단독 매장이 모여 있고, 다이마루 신사이바시는 역과 지하로 이어져요. 찾는 브랜드가 없으면 한큐 우메다 본점으로 가세요.",
     alert:"2026년 11월부터 면세가 환급 방식으로 바뀌었어요. 세금 포함 가격으로 결제하고, 출국 때 간사이공항 키오스크에서 여권으로 반출 확인을 받으면 카드로 환급돼요. 한국 입국 시 1인 면세 한도는 미화 800달러예요." },
+  sky: { cat:"tour", badge:"전망대", name:"우메다 스카이빌딩 공중정원", jp:"梅田スカイビル 空中庭園展望台", img:"sky", when:"12/28 해질녘",
+    meta:[["clock","9:30–22:30 · 입장 22:00까지 · 연중무휴"],["yen","어른 2,000엔 안팎 (온라인 예매가 더 싸요)"],["pin","오사카역·우메다역 도보 약 10분"]], q:"梅田スカイビル 空中庭園展望台",
+    tags:[["","지상 173m"],["","360도 옥상 전망대"]], desc:"건물 3층에서 전용 엘리베이터로 35층에 올라가서, 시스루 에스컬레이터를 타고 꼭대기로 가요. 12월 말 해 지는 시간이 5시쯤이라 4시 반쯤 올라가면 노을과 야경을 다 볼 수 있어요." },
   kobe: { cat:"tour", badge:"근교", name:"고베 하루", jp:"神戸", img:"kobeport", when:"12/26",
     meta:[["train","우메다에서 한큐·JR로 약 30분"]], q:"メリケンパーク",
     tags:[["","효고현립미술관"],["","고베규 점심"],["","메리켄 파크"]], desc:"오전에 안도 다다오의 효고현립미술관, 점심에 고베규를 먹고 항구 쪽 메리켄 파크를 산책하는 코스예요." },
@@ -312,14 +316,14 @@ const L = {
   chibo:["치보","千房 道頓堀ビル店",34.66884,135.5039], hyogo:["효고현립미술관","兵庫県立美術館",34.69934,135.21808],
   sannomiya:["산노미야(고베규)","三宮駅",34.69456,135.19522], meriken:["메리켄 파크","メリケンパーク",34.68331,135.18932],
   sayama:["사야마이케 박물관","大阪府立狭山池博物館",34.50739,135.55152], nambaparks:["난바 파크스","なんばパークス",34.66168,135.50208],
-  nakka:["나카노시마 미술관","大阪中之島美術館",34.69245,135.49139], kikukawa:["키쿠카와","うなぎ四代目菊川 淀屋橋ゲートタワー店",34.692,135.50031], kuromon:["구로몬 시장","黒門市場",34.6667,135.50705],
+  sky:["우메다 스카이빌딩","梅田スカイビル",34.70533,135.49058], nakka:["나카노시마 미술관","大阪中之島美術館",34.69245,135.49139], kikukawa:["키쿠카와","うなぎ四代目菊川 淀屋橋ゲートタワー店",34.692,135.50031], kuromon:["구로몬 시장","黒門市場",34.6667,135.50705],
   daimaru:["다이마루 신사이바시","大丸心斎橋店",34.6725,135.50089], hankyu:["한큐 우메다","阪急うめだ本店",34.70271,135.49843], ukb:["고베공항","神戸空港",34.6328,135.2239], idaten:["와규 이다텐","34.66776,135.50105",34.66776,135.50105]
 };
 const ROUTES = {
   "25": {mode:"driving", r:["kix","hotel","nambaparks","chibo","hotel"]},
   "26": {mode:"driving", r:["hotel","sayama","hyogo","meriken","sannomiya","hotel"]},
   "27": {mode:"driving", r:["hotel","daiki","castle","nakka","kikukawa","hotel"]},
-  "28": {mode:"walking", r:["hotel","kuromon","daimaru","hankyu","idaten","hotel"]},
+  "28": {mode:"walking", r:["hotel","kuromon","daimaru","hankyu","sky","idaten","hotel"]},
   "29": {mode:"driving", r:["hotel","sannomiya","ukb"]}
 };
 const dirUrl = rt => { const q = rt.r.map(k => L[k][1]); return "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(q[0]) + "&destination=" + encodeURIComponent(q[q.length-1]) +
@@ -382,14 +386,16 @@ const DAYS = [
     {s:"kikukawa", t:"18:00 저녁", s2:"90분제, 웹 예약"},
     {m:"🌃", t:"저녁 후", x:"나카노시마 강변 야경 산책 → 요도야바시역 → 미도스지선 → 난바 약 10분", s2:"피곤하면 바로 숙소로"}
   ]},
-  { d:"28", w:"월", title:"시장 · 쇼핑", note:"미술관 대부분이 쉬는 날이라 시장과 쇼핑으로. 아점은 구로몬 시장에서.", plan:[
+  { d:"28", w:"월", title:"시장 · 쇼핑 · 우메다 스카이", note:"미술관 대부분이 쉬는 날이라 시장과 쇼핑으로. 우메다 스카이는 해 질 무렵에 맞췄어요.", plan:[
     {h:1, t:"09:50", x:"숙소 출발 → 구로몬 시장 도보 약 5~10분"},
     {s:"kuromon", t:"10:00 아점", s2:"참치덮밥·과일·와규 꼬치"},
     {m:"🚶", x:"구로몬 → 신사이바시 도보 약 15분"},
     {s:"shop", t:"11:30 투어 1", s2:"신사이바시 · 파블로 치즈타르트 (저장한 곳)"},
-    {m:"🚇", x:"신사이바시역 → 미도스지선 → 우메다역 약 10분"},
-    {m:"🛍️", t:"15:00 투어 2", x:"한큐 우메다 본점 · 옆 건물 그르니에 (저장한 곳)", s2:"쇼핑백은 숙소에 두고 저녁 먹으러"},
-    {m:"🍖", t:"18:30 저녁", x:"와규 이다텐 · 난바 1-8-20, 숙소 도보 5분 (저장한 곳)", s2:"월요일 영업·예약 여부 확인"},
+    {m:"🚇", x:"신사이바시역 → 미도스지선 → 우메다역 약 10분 · 한큐 우메다 본점, 그르니에 (저장한 곳)"},
+    {m:"🚶", x:"한큐 우메다 → 우메다 스카이빌딩 도보 약 10분"},
+    {s:"sky", t:"16:30 투어 2", s2:"노을 → 야경 · 온라인 예매"},
+    {m:"🚇", x:"우메다역 → 미도스지선 → 난바역 약 15분 · 쇼핑백은 숙소에"},
+    {m:"🍖", t:"18:45 저녁", x:"와규 이다텐 · 난바 1-8-20, 숙소 도보 5분 (저장한 곳)", s2:"월요일 영업·예약 여부 확인"},
     {m:"🛋️", t:"저녁 후", x:"휴식 · 짐 싸기 (내일 10시 체크아웃)"}
   ]},
   { d:"29", w:"화", title:"고베공항에서 귀국", note:"오는 편은 고베공항이에요. 진에어 LJ282 · 고베 T2 15:30 → 인천 T2 18:15", plan:[
