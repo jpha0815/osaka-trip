@@ -83,6 +83,10 @@
   .maprow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
     .maprow .btn { flex: 1; }
   @media (min-width: 900px) { #daymap { height: 400px; } }
+  .saved { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; color: var(--ink); text-decoration: none; }
+  .saved b { font-size: 15px; } .saved i { font-style: normal; color: var(--faint); font-size: 12px; }
+  .saved em { display: block; font-style: normal; color: var(--sub); font-size: 12.5px; }
+  .sday { flex: none; font-size: 11.5px; font-weight: 700; color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent); padding: 4px 8px; border-radius: 8px; text-align: right; max-width: 120px; }
   .daynote { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--sub); margin: 4px 0 12px; box-shadow: var(--shadow); }
 
   /* place cards */
@@ -456,6 +460,36 @@ function cards(cat, title, lead) {
   return `<div class="ph"><h2>${title}</h2><span>${ids.length}곳</span></div><p class="lead">${lead}</p>` + `<div class="grid">${ids.map(card).join("")}</div>`;
 }
 
+
+/* 내 구글 지도 '가고 싶은 장소'에서 가져온 오사카 저장 목록 (메모는 저장할 때 적은 출처) */
+const SAVED = [
+  { g:"식사", items:[
+    ["와규 이다텐","和牛 韋駄天","난바 1-8-20 · 숙소 도보 5분","25·28 저녁","와규 이다텐 難波"],
+    ["나기카츠","なぎかつ","히가시신사이바시 1-9-21 · 구로몬·신사이바시 사이","28 점심","なぎかつ 東心斎橋"],
+    ["와카 키타호리에점","","니시구 기타호리에 1-11-6 · 신사이바시 서쪽","28 점심·저녁","1 Chome-11-6 Kitahorie Osaka"],
+    ["무기토 멘스케","麦と麺助","기타구 도요사키 · 우메다 북쪽 (나카쓰역)","28 우메다 갈 때","麦と麺助"],
+    ["Osaka Iggy","","요도가와구 주소 · 우동·소바","선택 (외곽)","Osaka Iggy 十三"],
+    ["Marunaka","","히가시스미요시구 · 우동·소바","선택 (외곽)","Marunaka 今林 大阪"],
+    ["차슈에그 카메키치","チャーシューエッグ 亀吉","히라노구 · 우동·소바","선택 (외곽)","チャーシューエッグ 亀吉"]
+  ]},
+  { g:"간식·카페", items:[
+    ["오도리 다코 도톤보리점","おどりだこ","도톤보리 1-7-24 · 다이키스이산과 같은 건물","25 저녁·27 점심 후","おどりだこ 道頓堀"],
+    ["파블로 신사이바시 본점","PABLO","신사이바시스지 2-8-1 · 치즈타르트","28 쇼핑 중","PABLO 心斎橋本店"],
+    ["그르니에 우메다점","grenier","한큐 그랜드빌딩 1층 · 한큐 우메다 옆","28 우메다 갈 때","grenier 梅田"],
+    ["New Louvre","ニュールーブル","스미요시구 사와노초 · 레트로 찻집","선택 (외곽)","New Louvre 沢ノ町"],
+    ["아미지마 찻집","","미야코지마구 아미지마초 · 오사카성 북쪽","27 오사카성 후","網島茶屋"]
+  ]},
+  { g:"구경", items:[
+    ["나카노시마 미술관","大阪中之島美術館","기타구 나카노시마 · 요도야바시에서 도보","27 저녁 전 (연말 휴관 확인)","大阪中之島美術館"]
+  ]}
+];
+function savedBlock() {
+  return `<div class="ph" style="margin-top:28px"><h2 style="font-size:20px">내 구글 지도에 저장한 곳</h2><span>${SAVED.reduce((a,g)=>a+g.items.length,0)}곳</span></div>
+  <p class="lead">'가고 싶은 장소' 목록에서 오사카에 있는 곳만 골랐어요. 이미 위에 있는 구로몬 시장·난바 파크스·다이키스이산은 뺐어요.</p>
+  <div class="groups">${SAVED.map(g => `<div class="group"><div class="gh"><span class="ic">${g.g==="식사"?"🍜":g.g==="구경"?"🖼️":"🍰"}</span><b>${g.g}</b><small>${g.items.length}곳</small></div>
+    <ul class="items">${g.items.map(([n,jp,where,day,q]) => `<li><a class="saved" href="${mapUrl(q)}" target="_blank" rel="noopener"><span><b>${n}</b>${jp?` <i>${jp}</i>`:""}<em>${where}</em></span><span class="sday">${day}</span></a></li>`).join("")}</ul></div>`).join("")}</div>`;
+}
+
 /* 일정 페이지 */
 let curDay = 0;
 function renderPlan() {
@@ -530,7 +564,7 @@ document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => show(
 renderPlan();
 document.getElementById("p-tour").innerHTML = cards("tour", "관광", "오사카성·미술관은 12/28부터 연말 휴관이라 문 여는 곳을 25~27일에 몰았어요.");
 document.getElementById("p-arch").innerHTML = cards("arch", "건축 · 안도 다다오", "연말·월요일 휴관과 예약 여부를 함께 표시했어요.");
-document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보리 오코노미야키, 회전초밥, 장어덮밥, 고베규.");
+document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보리 오코노미야키, 회전초밥, 장어덮밥, 고베규.") + savedBlock();
 checklist(SNACK, "osaka-2026-snack", "p-snack", "간식", "먹어 본 건 체크해 두세요. 이 기기에 저장돼요.", false);
 checklist(PREP, "osaka-2026-checklist-v2", "p-prep", "준비물", "체크한 항목은 이 기기에 저장돼요.", true);
 
