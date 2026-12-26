@@ -176,6 +176,10 @@
   .credits a { color: var(--faint); }
 
   /* tab bar */
+  .subtabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px 0 10px; background: var(--bg); }
+  .subtabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; padding: 8px 0; border-radius: 999px; cursor: pointer; }
+  .subtabs button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  @media (min-width: 900px) { .subtabs { top: 64px; } }
   .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   .tabbar .in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(9, 1fr); }
   .tabbar button { border: 0; background: none; color: var(--faint); font: inherit; font-size: 9.5px; white-space: nowrap; letter-spacing: -0.03em; font-weight: 700; padding: 9px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
@@ -860,6 +864,24 @@ document.getElementById("p-arch").innerHTML = cards("arch", "건축 답사", "�
 document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보리 오코노미야키, 회전초밥, 장어덮밥, 고베규.") + savedBlock();
 checklist(SNACK, "osaka-2026-snack-v4", "p-snack", "간식", "도톤보리 길거리 음식과 타이야키예요. 먹어 본 것은 체크해 두세요.", false);
 checklist(KONBINI, "osaka-2026-konbini-v2", "p-konbini", "편의점", "어디서나 파는 공통 → 로손 → 패밀리마트 → 세븐일레븐 순이에요. 산 것·먹은 것은 체크하세요.", false);
+(function () {
+  const page = document.getElementById("p-konbini");
+  const subs = [["공통","공통"],["로손","로손"],["패마","패밀리마트"],["세븐","세븐일레븐"],["기념품","편의점 기념품"]];
+  const groups = [...page.querySelectorAll(".group")];
+  const which = g => { const t = g.querySelector(".gh b").textContent; return subs.find(([, k]) => t.startsWith(k))?.[0] || "공통"; };
+  const bar = document.createElement("div");
+  bar.className = "subtabs";
+  bar.innerHTML = subs.map(([k]) => `<button data-sub="${k}">${k}</button>`).join("");
+  page.querySelector(".groups").before(bar);
+  const pick = k => {
+    groups.forEach(g => g.style.display = which(g) === k ? "" : "none");
+    bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.sub === k));
+    try { localStorage.setItem("osaka-konbini-sub", k); } catch (e) {}
+  };
+  bar.onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.sub); };
+  let first = "공통"; try { first = localStorage.getItem("osaka-konbini-sub") || "공통"; } catch (e) {}
+  pick(first);
+})();
 checklist(DONKI, "osaka-2026-donki-v1", "p-donki", "돈키호테", "숙소 근처 도톤보리점이 밤늦게까지 열어요. 28일 밤에 한 번에 사면 편해요.", false);
 checklist(PREP, "osaka-2026-checklist-v2", "p-prep", "준비물", "체크한 항목은 이 기기에 저장돼요.", true);
 
