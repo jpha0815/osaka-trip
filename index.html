@@ -177,7 +177,7 @@
 
   /* tab bar */
   .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-  .tabbar .in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(8, 1fr); }
+  .tabbar .in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(9, 1fr); }
   .tabbar button { border: 0; background: none; color: var(--faint); font: inherit; font-size: 9.5px; white-space: nowrap; letter-spacing: -0.03em; font-weight: 700; padding: 9px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
   .tabbar button[aria-selected=true] { color: var(--brand); }
   .tabbar svg { width: 23px; height: 23px; }
@@ -246,6 +246,7 @@
     <section class="page" id="p-food"></section>
     <section class="page" id="p-snack"></section>
     <section class="page" id="p-konbini"></section>
+    <section class="page" id="p-donki"></section>
     <section class="page" id="p-prep"></section>
     <section class="page" id="p-trend"></section>
   </main>
@@ -583,12 +584,17 @@ const SNACK = [
 ];
 
 const KONBINI = [
-  { ic:"7️⃣", t:"세븐일레븐", img:"konbini", alert:"계절·지역 한정이 자주 바뀌어요. 진열대의 '限定(한정)', '新発売(신상)' 표시를 먼저 보세요.", items:[["타마고 산도 (たまごサンド)", "부드러운 계란 샌드위치 · 세븐 대표 아침", "x_tamago"],["나나치키 (ななチキ)", "계산대 옆 순살 치킨"],["세븐 카페 커피", "계산대에서 컵 사서 기계에서 직접 내려요"],["세븐 프리미엄 '금(金)' 시리즈", "금의 함박·금의 식빵 같은 고급 PB"],["세븐 계절 디저트", "말차·밤 같은 겨울 한정", "x_matcha"],["오니기리 (연어·명란마요)", "", "x_onigiri"]] },
-  { ic:"💙", t:"패밀리마트", items:[["파미치키 (ファミチキ)", "계산대 옆 온장고 순살 치킨 · 패미마 대표", "x_famichiki"],["아메리칸 도그", "계산대 옆 · 소시지 핫도그"],["파미마 카페 라떼", "계산대에서 주문"],["패미마루 PB 디저트", "수플레 푸딩 등 · 디저트 코너 신상 확인", "x_purin"],["겨울 호빵 (니쿠만·피자만)", "계산대 옆 찜기", "x_nikuman"]] },
-  { ic:"💠", t:"로손", items:[["가라아게쿤 (からあげクン)", "한입 닭튀김 · 레귤러 맛 기본, 한정 맛도", "x_karaage"],["L치키 (Lチキ)", "순살 치킨 패티 · 맥주 안주"],["바스치 (バスチー)", "바스크 치즈케이크 · 로손 대표 디저트", "x_basque"],["프리미엄 롤케이크", "생크림 가득 롤"],["모치 식감 롤 (もち食感ロール)", "쫀득한 시트 롤케이크"],["악마의 오니기리 (悪魔のおにぎり)", "튀김 부스러기·간장 양념 주먹밥", "x_onigiri"]] },
-  { ic:"🍢", t:"편의점 공통 · 따뜻한 것·술", items:[["겨울 오뎅", "계산대 옆 냄비 · 무·계란·곤약", "x_oden"],["편의점 푸딩", "", "x_purin"],["호로요이·하이볼 캔", "", "x_chuhai"],["다카치호 목장 카페오레", "생우유 72% · 이미 마셔 본 그거"]] },
-  { ic:"🍦", t:"편의점 · 아이스크림", alert:"일본 편의점 아이스크림은 계절·편의점 한정이 자주 바뀌어요. 냉동고에서 '限定(한정)' 표시를 찾아보세요.", items:[["하겐다즈 일본 한정 맛", "말차·바닐라 크런치 같은 일본 한정·계절 한정", "x_haagen"],["모리나가 초코 모나카 점보", "바삭한 모나카 안에 아이스크림·초콜릿 판", "x_monaka"],["파름 (PARM)", "초콜릿 코팅 바 아이스크림", "x_bar"],["유키미다이후쿠", "찹쌀떡 안 아이스크림, 겨울이 제철", "x_yukimi"],["피노 (pino)", "한입 초콜릿 아이스크림 6개입", "x_pino"],["가리가리군", "소다맛 빙과, 일본 국민 아이스바", "x_garigari"],["세븐 프리미엄 아이스","세븐일레븐 자체 브랜드"],["편의점 소프트크림·파르페 컵", "로손·세븐 냉동 디저트 코너", "x_parfait"]] },
-  { ic:"🎁", t:"기념품 · 편의점", alert:"편의점 기념품은 마지막 날 전날(28일) 밤에 숙소 앞 편의점에서 한 번에 사면 편해요.", items:[["킷캣 일본 한정 맛", "말차·호지차 등 계절·지역 한정", "x_kitkat"],["자가리코·자가비","감자 스낵, 가볍고 부피 작아 선물용"],["일본 한정 컵라면", "닛신 컵누들 한정 맛 · 고기 건더기 든 건 한국 반입 주의", "x_cupnoodle"],["메이지·로이스 초콜릿", "편의점·역 매점에서", "x_meiji"],["후리카케·다시 팩", "밥에 뿌리는 양념, 가벼운 선물", "x_furikake"],["곤약 젤리", "들고 다니며 먹기 좋은 간식", "x_konnyaku"],["편의점 자체 브랜드 과자","세븐·로손·패밀리마트 PB 상품"]] },
+  { ic:"🍪", t:"공통 · 과자", img:"konbini", alert:"세븐·로손·패마 어디서나 있어요. 한정 맛은 '限定' 표시를 찾아보세요.", items:[["킷캣 일본 한정 맛","말차·호지차·사케 등 계절·지역 한정","x_kitkat"],["자가리코 (じゃがりこ)","컵에 든 감자스틱 · 샐러드·치즈 맛"],["가루비 포테이토칩 지역 한정 맛","간사이 한정 맛이 자주 나와요"],["카키노타네 (柿の種)","매콤한 쌀과자+땅콩 · 맥주 안주"],["블랙선더 (ブラックサンダー)","바삭한 초코바 · 30~40엔대"],["알포트 (アルフォート)","범선 그림 초코 비스킷"],["키노코노야마·타케노코노사토","버섯·죽순 모양 초코 과자"],["메이지 초콜릿·로이스","","x_meiji"]] },
+  { ic:"🍬", t:"공통 · 젤리·사탕", items:[["곤약 젤리 (파우치)","빨아 먹는 저칼로리 젤리","x_konnyaku"],["퓨레 그미 (ピュレグミ)","새콤달콤 가루 묻은 하트 젤리"],["코로로 (コロロ)","과일 알맹이 같은 식감 그미"],["메이지 과즙 그미","과즙 100% 젤리"],["하이츄 일본 한정 맛",""],["본탄아메","껍질째 먹는 귤맛 쫀득 사탕 (편의점에 없으면 돈키호테)"]] },
+  { ic:"🥤", t:"공통 · 음료·술", items:[["다카치호 목장 카페오레","생우유 72% · 이미 마셔 본 그거"],["배덕의 메이플&버터&밀크","오늘 본 그거 · 디저트 우유"],["오후의 홍차 밀크티 (午後の紅茶)","기린 · 국민 밀크티"],["이로하스 복숭아·사과 물","향만 나는 생수 · 가볍게"],["야쿠르트 1000","일본에서 유행한 고농도 야쿠르트"],["보스 캔커피 (따뜻한 것)","겨울엔 온장 진열대에 따뜻한 캔"],["아사히 생맥주 캔 (生ジョッキ缶)","뚜껑 따면 거품이 올라오는 캔","x_chuhai"],["레몬도·호로요이·가쿠 하이볼","도수 낮은 순서로 호로요이 < 하이볼 < 레몬도"]] },
+  { ic:"🍦", t:"공통 · 아이스크림", alert:"냉동고 계절·편의점 한정이 자주 바뀌어요.", items:[["하겐다즈 일본 한정 맛","말차·하나모치(떡) 시리즈 등","x_haagen"],["모리나가 초코 모나카 점보","바삭한 모나카+초콜릿 판","x_monaka"],["유키미다이후쿠","찹쌀떡 아이스 · 겨울이 제철","x_yukimi"],["파름 (PARM)","초콜릿 코팅 바","x_bar"],["피노 (pino)","한입 초코 아이스 6개입","x_pino"],["모우 (MOW)","진한 우유맛 컵 아이스"],["자이언트 콘","콘 아이스 · 초코·바닐라"],["아즈키 바 (あずきバー)","단단한 팥 아이스바"],["가리가리군","소다맛 국민 아이스바","x_garigari"],["편의점 파르페·소프트크림 컵","","x_parfait"]] },
+  { ic:"🍢", t:"공통 · 따뜻한 것", items:[["겨울 오뎅","계산대 옆 냄비 · 무·계란·곤약","x_oden"],["호빵 (니쿠만·피자만)","계산대 옆 찜기","x_nikuman"],["편의점 푸딩","","x_purin"],["오니기리 (연어·명란마요)","","x_onigiri"]] },
+  { ic:"💠", t:"로손", items:[["가라아게쿤 (からあげクン)","한입 닭튀김 · 레귤러 맛 기본, 한정 맛도","x_karaage"],["L치키 (Lチキ)","순살 치킨 패티 · 맥주 안주"],["바스치 (バスチー)","바스크 치즈케이크 · 로손 대표 디저트","x_basque"],["프리미엄 롤케이크","생크림 가득 롤"],["모치 식감 롤 (もち食感ロール)","쫀득한 시트 롤케이크"],["악마의 오니기리 (悪魔のおにぎり)","튀김 부스러기·간장 양념 주먹밥","x_onigiri"]] },
+  { ic:"💙", t:"패밀리마트", items:[["파미치키 (ファミチキ)","계산대 옆 순살 치킨 · 패마 대표","x_famichiki"],["아메리칸 도그","계산대 옆 · 소시지 핫도그"],["파미마 카페 라떼","계산대에서 주문"],["패미마루 PB 디저트","수플레 푸딩 등 · 디저트 코너 신상 확인","x_purin"]] },
+  { ic:"7️⃣", t:"세븐일레븐", items:[["타마고 산도 (たまごサンド)","부드러운 계란 샌드위치 · 세븐 대표 아침","x_tamago"],["나나치키 (ななチキ)","계산대 옆 순살 치킨"],["세븐 카페 커피","컵 사서 기계에서 직접 내려요"],["세븐 프리미엄 '금(金)' 시리즈","금의 함박·금의 식빵 같은 고급 PB"],["세븐 계절 디저트","말차·밤 같은 겨울 한정","x_matcha"]] },
+  { ic:"🎁", t:"편의점 기념품", alert:"편의점 기념품은 마지막 날 전날(28일) 밤에 숙소 앞 편의점에서 한 번에 사면 편해요.", items:[["킷캣 일본 한정 맛", "말차·호지차 등 계절·지역 한정", "x_kitkat"],["자가리코·자가비","감자 스낵, 가볍고 부피 작아 선물용"],["일본 한정 컵라면", "닛신 컵누들 한정 맛 · 고기 건더기 든 건 한국 반입 주의", "x_cupnoodle"],["메이지·로이스 초콜릿", "편의점·역 매점에서", "x_meiji"],["후리카케·다시 팩", "밥에 뿌리는 양념, 가벼운 선물", "x_furikake"],["곤약 젤리", "들고 다니며 먹기 좋은 간식", "x_konnyaku"],["편의점 자체 브랜드 과자","세븐·로손·패밀리마트 PB 상품"]] },
+];
+const DONKI = [
   { ic:"🛍️", t:"돈키호테", alert:"숙소에서 가까운 도톤보리점(관람차 있는 건물)이 밤늦게까지 열어요. 2026년 11월부터 면세는 출국 때 공항에서 환급받는 방식이니 영수증과 물건을 챙기세요.", items:[["본탄아메 (ボンタンアメ)","껍질째 먹는 귤맛 쫀득 사탕 · 과자 코너"],["킷캣·과자 대용량 팩","편의점보다 싸요","x_kitkat"],["비오레 UV 아쿠아리치 선크림"],["멜라노CC 비타민C 세럼"],["오타이산 위장약","한국인이 제일 많이 사는 소화제"],["로이히 츠보코 동전 파스","어깨·허리에 붙이는 작은 파스"],["휴족시간","다리 피로 시트, 여행 중에 바로 써도 좋아요"],["메구리즘 온열 안대", "따뜻해지는 일회용 안대", "x_eyemask"],["로토 안약", "종류가 많아 용도 보고 고르기", "x_rohto"],["센카 퍼펙트휩 클렌징폼"],["캐릭터 굿즈·과자 대용량 팩", "선물 나눠주기용", "x_donki"],["면세 영수증 보관", "출국 때 공항 키오스크에서 환급", "x_taxfree"]] },
   { ic:"⚠️", t:"한국 들여올 때 주의", items:[["고기 들어간 가공식품은 반입 금지", "육포, 고기 건더기 든 식품 등은 검역에 걸려요", "x_jerky"],["1인 면세 한도 미화 800달러", "넘으면 세관 신고", "x_customs"],["액체·젤은 위탁 수하물로","기내 반입은 100ml 이하만"]] }
 ];
@@ -608,7 +614,8 @@ const TABS = [
   ["arch","건축",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h8"/></svg>'],
   ["food","맛집",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 21V3c-2 0-3 3-3 7h3"/></svg>'],
   ["snack","간식",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>'],
-  ["konbini","편의점·돈키",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"/></svg>'],
+  ["konbini","편의점",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"/></svg>'],
+  ["donki","돈키",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 9h-13zM7 7l2-3h6l2 3M9 20a1 1 0 1 0 0-.01M16 20a1 1 0 1 0 0-.01"/></svg>'],
   ["trend","트렌드",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>'],
   ["prep","준비",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>']
 ];
@@ -812,7 +819,7 @@ function checklist(groups, key, pageId, title, lead, withRing) {
   try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
   let n = 0;
   const html = groups.map(g => {
-    const lis = g.items.map(([t, note, th]) => { const i = n++; return `<li><label class="ck"><input type="checkbox" data-k="${key}" data-i="${i}" ${saved[i] ? "checked" : ""}><span class="cktx">${t}${note ? `<em>${note}</em>` : ""}</span>${th && IMG[th] ? `<img class="thumb" src="${IMG[th][0]}" alt="" loading="lazy">` : (key.includes("snack") || key.includes("konbini") ? `<span class="thumb ph">${g.ic}</span>` : "")}</label></li>`; }).join("");
+    const lis = g.items.map(([t, note, th]) => { const i = n++; return `<li><label class="ck"><input type="checkbox" data-k="${key}" data-i="${i}" ${saved[i] ? "checked" : ""}><span class="cktx">${t}${note ? `<em>${note}</em>` : ""}</span>${th && IMG[th] ? `<img class="thumb" src="${IMG[th][0]}" alt="" loading="lazy">` : (key.includes("snack") || key.includes("konbini") || key.includes("donki") ? `<span class="thumb ph">${g.ic}</span>` : "")}</label></li>`; }).join("");
     return `<div class="group">${g.img ? `<img class="banner" src="${IMG[g.img][0]}" alt="${g.t}" loading="lazy">` : ""}<div class="gh"><span class="ic">${g.ic}</span><b>${g.t}</b><small data-g></small></div>${g.alert ? `<div class="alert" style="margin:0 0 6px">${g.alert}</div>` : ""}<ul class="items">${lis}</ul></div>`;
   }).join("");
   document.getElementById(pageId).innerHTML = `<div class="ph"><h2>${title}</h2><span>${n}개</span></div><p class="lead">${lead}</p>` +
@@ -852,7 +859,8 @@ document.getElementById("p-tour").innerHTML = cards("tour", "관광", "오사카
 document.getElementById("p-arch").innerHTML = cards("arch", "건축 답사", "안도 다다오 4곳과 엔도 가쓰히코의 나카노시마 미술관이에요. 카드마다 설계자·개관 연도, 연말·월요일 휴관, 예약 여부를 표시했어요. 난바 파크스·우메다 스카이빌딩 설계자는 관광 탭 카드에 있어요.");
 document.getElementById("p-food").innerHTML = cards("food", "맛집", "도톤보리 오코노미야키, 회전초밥, 장어덮밥, 고베규.") + savedBlock();
 checklist(SNACK, "osaka-2026-snack-v4", "p-snack", "간식", "도톤보리 길거리 음식과 타이야키예요. 먹어 본 것은 체크해 두세요.", false);
-checklist(KONBINI, "osaka-2026-konbini-v1", "p-konbini", "편의점 · 돈키호테", "세븐일레븐·패밀리마트·로손별로 정리했어요. 돈키호테는 28일 밤 도톤보리점에서 한 번에. 산 것은 체크하세요.", false);
+checklist(KONBINI, "osaka-2026-konbini-v2", "p-konbini", "편의점", "어디서나 파는 공통 → 로손 → 패밀리마트 → 세븐일레븐 순이에요. 산 것·먹은 것은 체크하세요.", false);
+checklist(DONKI, "osaka-2026-donki-v1", "p-donki", "돈키호테", "숙소 근처 도톤보리점이 밤늦게까지 열어요. 28일 밤에 한 번에 사면 편해요.", false);
 checklist(PREP, "osaka-2026-checklist-v2", "p-prep", "준비물", "체크한 항목은 이 기기에 저장돼요.", true);
 
 document.getElementById("st-places").textContent = Object.values(P).filter(p => p.cat !== "food" && p.badge !== "숙소").length;
